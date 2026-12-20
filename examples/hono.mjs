@@ -4,30 +4,33 @@ import { timingSafeCompare } from "tsscmp-js";
 const app = new Hono();
 const maxKeyLength = 256;
 
-app.get("/private", async (c) => {
-  const expected = c.env?.API_KEY;
+app.get("/private", async (context) => {
+  const expectedKey = context.env?.API_KEY;
 
   if (
-    typeof expected !== "string" ||
-    !expected ||
-    expected.length > maxKeyLength
+    typeof expectedKey !== "string" ||
+    !expectedKey ||
+    expectedKey.length > maxKeyLength
   ) {
-    return c.text("Unavailable", 503);
+    return context.text("Unavailable", 503);
   }
 
-  const token = c.req.header("x-api-key");
+  const providedKey = context.req.header("x-api-key");
 
-  if (!token || token.length > maxKeyLength) {
-    return c.text("Unauthorized", 401);
+  if (!providedKey || providedKey.length > maxKeyLength) {
+    return context.text("Unauthorized", 401);
   }
 
-  const valid = await timingSafeCompare(token, expected);
+  const isAuthorized = await timingSafeCompare(
+    providedKey,
+    expectedKey,
+  );
 
-  if (!valid) {
-    return c.text("Unauthorized", 401);
+  if (!isAuthorized) {
+    return context.text("Unauthorized", 401);
   }
 
-  return c.body(null, 204);
+  return context.body(null, 204);
 });
 
 export default app;

@@ -42,10 +42,10 @@ Pass bindings directly to Hono to exercise the route without a server.
 node --input-type=module <<'JS'
 import app from "./examples/hono.mjs";
 
-const env = { API_KEY: "local-demo" };
+const environment = { API_KEY: "local-demo" };
 const headers = { "X-API-Key": "local-demo" };
 
-const response = await app.request("/private", { headers }, env);
+const response = await app.request("/private", { headers }, environment);
 
 console.log(response.status); // 204
 JS

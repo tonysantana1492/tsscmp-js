@@ -2,7 +2,7 @@ import { timingSafeCompareAny } from "tsscmp-js";
 
 const maxKeyLength = 256;
 
-function isValidKey(key) {
+function hasValidKeyFormat(key) {
   return (
     typeof key === "string" &&
     key.length > 0 &&
@@ -11,26 +11,29 @@ function isValidKey(key) {
 }
 
 export default {
-  async fetch(request, env) {
-    const keys = [env.API_KEY];
+  async fetch(request, environment) {
+    const activeKeys = [environment.API_KEY];
 
-    if (env.PREVIOUS_API_KEY !== undefined) {
-      keys.push(env.PREVIOUS_API_KEY);
+    if (environment.PREVIOUS_API_KEY !== undefined) {
+      activeKeys.push(environment.PREVIOUS_API_KEY);
     }
 
-    if (!keys.every(isValidKey)) {
+    if (!activeKeys.every(hasValidKeyFormat)) {
       return new Response("Unavailable", { status: 503 });
     }
 
-    const token = request.headers.get("x-api-key");
+    const providedKey = request.headers.get("x-api-key");
 
-    if (!isValidKey(token)) {
+    if (!hasValidKeyFormat(providedKey)) {
       return new Response("Unauthorized", { status: 401 });
     }
 
-    const valid = await timingSafeCompareAny(token, keys);
+    const isAuthorized = await timingSafeCompareAny(
+      providedKey,
+      activeKeys,
+    );
 
-    return valid
+    return isAuthorized
       ? new Response(null, { status: 204 })
       : new Response("Unauthorized", { status: 401 });
   },

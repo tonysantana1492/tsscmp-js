@@ -99,9 +99,9 @@ empty strings compare equal. The 256-character limit is an example policy.
 
 | Import | Function | Result | Use case |
 | --- | --- | --- | --- |
-| `tsscmp-js` | `timingSafeCompare(a, b)` | `Promise<boolean>` | One secret with Web Crypto |
+| `tsscmp-js` | `timingSafeCompare(providedKey, expectedKey)` | `Promise<boolean>` | One secret with Web Crypto |
 | `tsscmp-js` | `timingSafeCompareAny(input, keys)` | `Promise<boolean>` | Up to 16 active secrets |
-| `tsscmp-js/node` | `timingSafeCompareSync(a, b)` | `boolean` | Synchronous Node code |
+| `tsscmp-js/node` | `timingSafeCompareSync(providedKey, expectedKey)` | `boolean` | Synchronous Node code |
 
 Use strings together or byte arrays together. Node Buffers are supported.
 Different lengths return false. Mixed types raise TypeError. Strings preserve
