@@ -10,12 +10,12 @@ CommonJS and zero runtime dependencies.
 
 ## Migrate a direct tsscmp dependency on Node.js 22+
 
-The compatibility entry is in this checkout. The original GitHub v2.0.0
-archive predates it. Once the compatible build reaches npm, install it
-under the existing name in your application.
+Install the [compatibility build](https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0)
+under the existing name. Commit the updated lockfile. The original tagged
+source archives predate this update.
 
 ```sh
-npm install tsscmp@npm:tsscmp-js@2
+npm install tsscmp@https://github.com/tonysantana1492/tsscmp-js/releases/download/v2.0.0/tsscmp-js-2.0.0-compat.tgz
 ```
 
 Existing CommonJS callers keep the same synchronous boolean result.

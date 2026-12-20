@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tsscmp-js · Compare secrets across JavaScript runtimes</title>
 <meta name="description" content="Compare tsscmp-js with tsscmp, Node crypto and @se-oss. Explore key rotation, runtime support, performance and integration examples.">
-<link rel="stylesheet" href="./style.css">
-<script src="./app.js" defer></script>
+<link rel="stylesheet" href="./style.css?v=compat">
+<script src="./app.js?v=compat" defer></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#523ee8"/><path d="M13 10L6 20l7 10M27 10l7 10-7 10M16 17h8m-8 6h8" stroke="white" stroke-width="3" fill="none"/></svg>tsscmp-js</a>
@@ -15,10 +15,17 @@
 <section class="hero">
 <div><div class="eyebrow">v2.0.0 &nbsp; / &nbsp; TypeScript &nbsp; · &nbsp; Zero runtime dependencies</div>
 <h1>Compare secrets.<br><em>Rotate keys.</em></h1>
-<p>Check a token against one key or up to 16 during rotation. Use Web Crypto across runtimes or a synchronous API in Node.js.</p>
-<div class="actions"><a class="primary" href="#compare">Compare libraries ↓</a><a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Get v2.0.0 ↗</a></div></div>
-<div class="editor"><div class="tabs"><button aria-pressed="true">Rotation</button><button aria-pressed="false">Single key</button><button aria-pressed="false">Node sync</button></div>
-<pre><code><b>import</b> { timingSafeCompareAny }
+<p>Keep your existing tsscmp imports on Node.js 22+. Use Web Crypto across runtimes and check up to 16 keys during rotation.</p>
+<div class="actions"><a class="primary" href="#migrate">Migrate from tsscmp ↓</a><a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Release notes ↗</a></div></div>
+<div class="editor"><div class="tabs"><button aria-pressed="true">Legacy</button><button aria-pressed="false">Rotation</button><button aria-pressed="false">Single</button><button aria-pressed="false">Sync</button></div>
+<pre><code><s>// Same import after migration</s>
+<b>const</b> compare = require(<i>"tsscmp"</i>);
+
+<s>// Check both credentials first</s>
+<b>const</b> valid = Boolean(token &amp;&amp; key)
+  &amp;&amp; compare(token, key);
+<s>// Synchronous boolean</s></code></pre>
+<pre hidden><code><b>import</b> { timingSafeCompareAny }
   <b>from</b> <i>"tsscmp-js"</i>;
 
 <s>// Keep both keys during migration</s>
@@ -41,12 +48,19 @@
 );</code></pre>
 <div class="foot"><span>TypeScript</span><button id="copy" aria-live="polite">Copy snippet</button></div></div>
 </section>
-<section id="compare"><div class="eyebrow">01 / Feature comparison</div>
+<section id="migrate"><div class="eyebrow">01 / Node.js 22+ · Direct dependencies</div>
+<h2>Keep your imports</h2>
+<p>Install the compatibility build from GitHub under the name <code>tsscmp</code>. Commit your updated lockfile. CommonJS and ESM default imports keep returning a synchronous comparator.</p>
+<div class="install"><code>npm install tsscmp@https://github.com/tonysantana1492/tsscmp-js/releases/download/v2.0.0/tsscmp-js-2.0.0-compat.tgz</code><button id="install-copy" aria-live="polite">Copy command</button></div>
+<p class="note">Reject missing credentials first. The legacy comparator treats two undefined values as equal and checks buffers by identity. Use the named APIs for byte content. This command leaves transitive dependencies unchanged. With this alias, change the named import paths in the examples to <code>tsscmp</code> and <code>tsscmp/node</code>.</p>
+<a href="#bench">Compare with the original ↓</a></section>
+<section id="compare"><div class="eyebrow">02 / Feature comparison</div>
 <h2>Which library fits your app?</h2>
 <p>All four options support synchronous calls in Node. The differences show up when you move across runtimes, handle variable lengths or rotate keys.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Feature comparison, scroll horizontally for alternatives">
 <table><thead><tr><th>Capability</th><th>tsscmp-js<small>2.0.0</small></th><th><a href="https://github.com/suryagh/tsscmp">tsscmp ↗</a><small>1.0.6</small></th><th><a href="https://github.com/shahradelahi/timing-safe-compare">@se-oss ↗</a><small>1.0.0</small></th><th><a href="https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b">Node crypto ↗</a><small>24.22.1</small></th></tr></thead>
 <tbody>
+<tr><th>Callable tsscmp import</th><td>Node 22+</td><td>Native API</td><td>No</td><td>No</td></tr>
 <tr><th>Direct string input</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
 <tr><th>Uint8Array by content</th><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
 <tr><th>Unequal byte lengths</th><td>Returns false</td><td>N/A</td><td>Throws</td><td>Throws</td></tr>
@@ -54,9 +68,20 @@
 <tr><th>Async Web Crypto API</th><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
 <tr><th>Multiple keys per call</th><td>Up to 16</td><td>One</td><td>One</td><td>One</td></tr>
 </tbody></table></div>
-<p class="note">Comparing public APIs without adapters. @se-oss means @se-oss/timing-safe-compare. The byte rows use its timingSafeEqual function. Node crypto refers to crypto.timingSafeEqual.</p>
+<p class="note">The tsscmp-js column describes the compatibility build. Byte comparisons use the named functions. @se-oss means @se-oss/timing-safe-compare. The byte rows use its timingSafeEqual function. Node crypto refers to crypto.timingSafeEqual.</p>
 </section>
-<section id="bench"><div class="eyebrow">02 / Performance</div><h2>What does portability cost?</h2>
+<section id="bench"><div class="eyebrow">03 / Performance</div><h2>How does it compare with tsscmp?</h2>
+<p>Throughput stayed within 4.5% of tsscmp across four cases. The compatibility build led in one case. Measurement ranges overlapped in all four.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Compatibility throughput"><table class="perf"><thead><tr><th>Node · characters</th><th>tsscmp 1.0.6</th><th>Compatibility build</th><th>Change</th></tr></thead>
+<tbody>
+<tr><th>22.24.0 · 32</th><td>204,217</td><td>197,801</td><td>−3.1%</td></tr>
+<tr><th>22.24.0 · 256</th><td>187,912</td><td>181,123</td><td>−3.6%</td></tr>
+<tr><th>24.22.1 · 32</th><td>167,627</td><td>169,945</td><td>+1.4%</td></tr>
+<tr><th>24.22.1 · 256</th><td>163,520</td><td>156,242</td><td>−4.5%</td></tr>
+</tbody></table></div>
+<p class="note">Median operations per second over nine rounds with rotating order, equal-length ASCII strings and an even split of matches and mismatches. Linux x64, Intel i7-1265U.</p>
+<a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/benchmarks#node-compatibility-entry">Reproduce these results ↗</a>
+<details><summary>Earlier comparisons with Node crypto and @se-oss</summary>
 <p>For equal-size bytes already in Node, use the native primitive for speed. tsscmp-js generates a fresh HMAC key per call. The portable API also awaits Web Crypto.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Throughput"><table class="perf"><thead><tr><th>Serial comparisons</th><th>Run 1 · ops/s</th><th>Run 2 · ops/s</th></tr></thead>
 <tbody>
@@ -68,8 +93,8 @@
 <tr><th>tsscmp-js · 16 keys</th><td>3,113</td><td>10,317</td></tr>
 </tbody></table></div>
 <p class="note">Original GitHub v2.0.0 build, before the Node compatibility update. Median of five rounds per run. 32 ASCII characters or 32 prepared bytes on Node 24.22.1, Linux x64, Intel i7-1265U. Results vary with system load. Throughput does not establish timing guarantees.</p>
-<a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/benchmarks">See latency, concurrency and methodology ↗</a></section>
-<section><div class="eyebrow">03 / Integrations</div><h2>Try a working example</h2>
+<a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/benchmarks">See latency, concurrency and methodology ↗</a></details></section>
+<section><div class="eyebrow">04 / Integrations</div><h2>Try a working example</h2>
 <div class="links"><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/hono.mjs">Hono ↗<small>Async header check</small></a><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/express.mjs">Express 5 ↗<small>Synchronous Node check</small></a><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/worker.mjs">Cloudflare Workers ↗<small>Two-key rotation</small></a></div>
 <p class="note">Validate configuration, reject empty credentials and bound input sizes. Never ship server secrets to a browser. Your application manages expiry and revocation. No independent security audit has been performed.</p><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/SECURITY.md">Read the security model ↗</a></section>
 </main><footer class="wrap">tsscmp-js &nbsp; / &nbsp; MIT license <a href="#">Back to top ↑</a></footer>

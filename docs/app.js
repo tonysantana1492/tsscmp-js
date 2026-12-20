@@ -10,13 +10,18 @@ tabs.forEach((tab, index) => {
     copy.textContent = "Copy snippet";
   });
 });
-copy.addEventListener("click", async () => {
-  const snippet = document.querySelector("pre:not([hidden]) code");
+async function copyText(button, element, label) {
   try {
-    await navigator.clipboard.writeText(snippet.textContent);
-    copy.textContent = "Copied ✓";
+    await navigator.clipboard.writeText(element.textContent);
+    button.textContent = "Copied ✓";
   } catch {
-    window.getSelection().selectAllChildren(snippet);
-    copy.textContent = "Selected · copy manually";
+    window.getSelection().selectAllChildren(element);
+    button.textContent = "Selected";
   }
-});
+  setTimeout(() => { button.textContent = label; }, 2000);
+}
+copy.addEventListener("click", () =>
+  copyText(copy, document.querySelector(".editor pre:not([hidden]) code"), "Copy snippet"));
+const install = document.querySelector("#install-copy");
+install.addEventListener("click", () =>
+  copyText(install, document.querySelector(".install code"), "Copy command"));
