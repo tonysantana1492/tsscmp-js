@@ -8,15 +8,21 @@ Compare API keys and other opaque secrets across JavaScript runtimes. Check
 one key or accept a small set during rotation. TypeScript declarations, ESM,
 CommonJS and zero runtime dependencies.
 
-## Migrate a direct tsscmp dependency on Node.js 22+
+## Install from [npm](https://www.npmjs.com/package/tsscmp-js)
 
-Install the [compatibility build](https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0)
-under the existing name. Commit the updated lockfile. The original tagged
-source archives predate this update.
+### New projects
 
 ```sh
-npm install tsscmp@https://github.com/tonysantana1492/tsscmp-js/releases/download/v2.0.0/tsscmp-js-2.0.0-compat.tgz
+npm install tsscmp-js
 ```
+
+### Migrate from tsscmp on Node.js 22+
+
+```sh
+npm install tsscmp@npm:tsscmp-js@2
+```
+
+Commit the updated lockfile. Choose one command per project.
 
 Existing CommonJS callers keep the same synchronous boolean result.
 
@@ -36,23 +42,30 @@ contents. Use the named APIs for byte comparison, strict validation and
 portable code. When installing under the alias, import those APIs from
 `tsscmp` and `tsscmp/node` instead of the package names shown below.
 
-**[Explore the comparison and examples →](https://tonysantana1492.github.io/tsscmp-js/)**
+**[Explore the comparison and examples →](https://tonysantana1492.github.io/tsscmp-js/#examples)**
 
 ## Compare libraries
 
-| Public API | tsscmp-js 2.0.0 | [tsscmp 1.0.6](https://github.com/suryagh/tsscmp) | [@se-oss 1.0.0](https://github.com/shahradelahi/timing-safe-compare) | [Node 24 crypto](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b) |
-| --- | --- | --- | --- | --- |
-| Direct string input | **Yes** | Yes | Yes | No |
-| Uint8Array by content | **Yes** | No | Yes | Yes |
-| Unequal byte lengths | **Returns false** | N/A | Throws | Throws |
-| Browser support | **Yes** | No | Yes | No |
-| Synchronous Node API | **Yes** | Yes | Yes | Yes |
-| Async Web Crypto API | **Yes** | No | No | No |
-| Keys per call | **Up to 16** | One | One | One |
+| Feature | [tsscmp 1.0.6](https://github.com/suryagh/tsscmp) | [`@se-oss/timing-safe-compare` 1.0.0](https://github.com/shahradelahi/timing-safe-compare) | [Node Crypto 24](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b) | **tsscmp-js 2.0** |
+| --- | :---: | :---: | :---: | :---: |
+| String comparison | ✅ | ✅ | ❌ | ✅ |
+| Uint8Array comparison | — | ✅ | ✅ | ✅ |
+| TypeScript support¹ | ❌ | ✅ | ✅ | ✅ |
+| Synchronous API | ✅ | ✅ | ✅ | ✅ |
+| Asynchronous API | ❌ | ❌ | ❌ | ✅ |
+| Portable Web Crypto implementation | ❌ | — | ❌ | ✅ |
+| Browser support | ❌ | ✅ | ❌ | ✅ |
+| Multiple secrets per call | ❌ | ❌ | ❌ | ✅ |
+| Unequal byte lengths without throwing | — | ❌ | ❌ | ✅ |
+| Reproducible project benchmarks | — | — | — | ✅ |
+| Locally verified Edge compatibility | — | — | — | ✅ |
 
-The byte rows compare the dedicated byte APIs. Both @se-oss/timing-safe-compare
-and Node expose those as `timingSafeEqual`. For fixed-size Node buffers, the
-native function is fastest in [our benchmarks](#performance).
+✅ Supported · ❌ Unavailable in the compared API · — Not verified or not applicable.
+
+¹ Node types come from @types/node. Node Crypto refers to crypto.timingSafeEqual.
+Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and Vercel Edge VM.
+
+For fixed-size Node buffers, the native function is fastest in [our benchmarks](#performance).
 
 ## Verify a request
 

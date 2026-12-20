@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tsscmp-js · Compare secrets across JavaScript runtimes</title>
 <meta name="description" content="Compare tsscmp-js with tsscmp, Node crypto and @se-oss. Explore key rotation, runtime support, performance and integration examples.">
-<link rel="stylesheet" href="./style.css?v=compat">
-<script src="./app.js?v=compat" defer></script>
+<link rel="stylesheet" href="./style.css?v=npm2">
+<script src="./examples.js?v=npm2" defer></script>
+<script src="./app.js?v=npm2" defer></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#523ee8"/><path d="M13 10L6 20l7 10M27 10l7 10-7 10M16 17h8m-8 6h8" stroke="white" stroke-width="3" fill="none"/></svg>tsscmp-js</a>
@@ -16,7 +17,7 @@
 <div><div class="eyebrow">v2.0.0 &nbsp; / &nbsp; TypeScript &nbsp; · &nbsp; Zero runtime dependencies</div>
 <h1>Compare secrets.<br><em>Rotate keys.</em></h1>
 <p>Keep your existing tsscmp imports on Node.js 22+. Use Web Crypto across runtimes and check up to 16 keys during rotation.</p>
-<div class="actions"><a class="primary" href="#migrate">Migrate from tsscmp ↓</a><a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Release notes ↗</a></div></div>
+<div class="actions"><a class="primary" href="#migrate">Install from npm ↓</a><a href="#examples">View examples ↓</a></div></div>
 <div class="editor"><div class="tabs"><button aria-pressed="true">Legacy</button><button aria-pressed="false">Rotation</button><button aria-pressed="false">Single</button><button aria-pressed="false">Sync</button></div>
 <pre><code><s>// Same import after migration</s>
 <b>const</b> compare = require(<i>"tsscmp"</i>);
@@ -48,27 +49,35 @@
 );</code></pre>
 <div class="foot"><span>TypeScript</span><button id="copy" aria-live="polite">Copy snippet</button></div></div>
 </section>
-<section id="migrate"><div class="eyebrow">01 / Node.js 22+ · Direct dependencies</div>
-<h2>Keep your imports</h2>
-<p>Install the compatibility build from GitHub under the name <code>tsscmp</code>. Commit your updated lockfile. CommonJS and ESM default imports keep returning a synchronous comparator.</p>
-<div class="install"><code>npm install tsscmp@https://github.com/tonysantana1492/tsscmp-js/releases/download/v2.0.0/tsscmp-js-2.0.0-compat.tgz</code><button id="install-copy" aria-live="polite">Copy command</button></div>
-<p class="note">Reject missing credentials first. The legacy comparator treats two undefined values as equal and checks buffers by identity. Use the named APIs for byte content. This command leaves transitive dependencies unchanged. With this alias, change the named import paths in the examples to <code>tsscmp</code> and <code>tsscmp/node</code>.</p>
-<a href="#bench">Compare with the original ↓</a></section>
+<section id="migrate"><div class="eyebrow">01 / Installation · Node.js 22+</div>
+<h2>Install from npm</h2>
+<p>Choose one command and commit your updated lockfile.</p>
+<div class="commands">
+<div><h3>New project</h3><div class="install"><code>npm install tsscmp-js</code><button aria-live="polite">Copy command</button></div></div>
+<div><h3>Migrate from tsscmp</h3><div class="install"><code>npm install tsscmp@npm:tsscmp-js@2</code><button aria-live="polite">Copy command</button></div></div>
+</div>
+<p class="note">The alias preserves <code>require("tsscmp")</code> and the Node ESM default import for direct dependencies. It leaves nested dependencies unchanged. Reject missing credentials first. Two undefined values match in legacy mode. Use the named functions for byte content.</p>
+<a href="https://www.npmjs.com/package/tsscmp-js">View on npm ↗</a> &nbsp; · &nbsp; <a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Release notes ↗</a></section>
 <section id="compare"><div class="eyebrow">02 / Feature comparison</div>
 <h2>Which library fits your app?</h2>
 <p>All four options support synchronous calls in Node. The differences show up when you move across runtimes, handle variable lengths or rotate keys.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Feature comparison, scroll horizontally for alternatives">
-<table><thead><tr><th>Capability</th><th>tsscmp-js<small>2.0.0</small></th><th><a href="https://github.com/suryagh/tsscmp">tsscmp ↗</a><small>1.0.6</small></th><th><a href="https://github.com/shahradelahi/timing-safe-compare">@se-oss ↗</a><small>1.0.0</small></th><th><a href="https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b">Node crypto ↗</a><small>24.22.1</small></th></tr></thead>
+<table><thead><tr><th>Capability</th><th><a href="https://github.com/suryagh/tsscmp">tsscmp ↗</a><small>1.0.6</small></th><th><a href="https://github.com/shahradelahi/timing-safe-compare">@se-oss ↗</a><small>1.0.0</small></th><th><a href="https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b">Node crypto ↗</a><small>24.22.1</small></th><th>tsscmp-js<small>2.0.0</small></th></tr></thead>
 <tbody>
-<tr><th>Callable tsscmp import</th><td>Node 22+</td><td>Native API</td><td>No</td><td>No</td></tr>
-<tr><th>Direct string input</th><td>Yes</td><td>Yes</td><td>Yes</td><td>No</td></tr>
-<tr><th>Uint8Array by content</th><td>Yes</td><td>No</td><td>Yes</td><td>Yes</td></tr>
-<tr><th>Unequal byte lengths</th><td>Returns false</td><td>N/A</td><td>Throws</td><td>Throws</td></tr>
-<tr><th>Browser support</th><td>Yes</td><td>No</td><td>Yes</td><td>No</td></tr>
-<tr><th>Async Web Crypto API</th><td>Yes</td><td>No</td><td>No</td><td>No</td></tr>
-<tr><th>Multiple keys per call</th><td>Up to 16</td><td>One</td><td>One</td><td>One</td></tr>
+<tr><th scope="row">String comparison</th><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Uint8Array comparison</th><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">TypeScript support¹</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Synchronous API</th><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Asynchronous API</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Portable Web Crypto implementation</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Browser support</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Multiple secrets per call</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Unequal byte lengths without throwing</th><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Reproducible project benchmarks</th><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">Locally verified Edge compatibility</th><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
 </tbody></table></div>
-<p class="note">The tsscmp-js column describes the compatibility build. Byte comparisons use the named functions. @se-oss means @se-oss/timing-safe-compare. The byte rows use its timingSafeEqual function. Node crypto refers to crypto.timingSafeEqual.</p>
+<p class="note">✅ Supported · ❌ Unavailable in the compared API · — Not verified or not applicable.<br>¹ Node types come from @types/node. Node Crypto refers to crypto.timingSafeEqual.
+Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and Vercel Edge VM. @se-oss refers to @se-oss/timing-safe-compare.</p>
 </section>
 <section id="bench"><div class="eyebrow">03 / Performance</div><h2>How does it compare with tsscmp?</h2>
 <p>Throughput stayed within 4.5% of tsscmp across four cases. The compatibility build led in one case. Measurement ranges overlapped in all four.</p>
@@ -94,8 +103,18 @@
 </tbody></table></div>
 <p class="note">Original GitHub v2.0.0 build, before the Node compatibility update. Median of five rounds per run. 32 ASCII characters or 32 prepared bytes on Node 24.22.1, Linux x64, Intel i7-1265U. Results vary with system load. Throughput does not establish timing guarantees.</p>
 <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/benchmarks">See latency, concurrency and methodology ↗</a></details></section>
-<section><div class="eyebrow">04 / Integrations</div><h2>Try a working example</h2>
-<div class="links"><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/hono.mjs">Hono ↗<small>Async header check</small></a><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/express.mjs">Express 5 ↗<small>Synchronous Node check</small></a><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/worker.mjs">Cloudflare Workers ↗<small>Two-key rotation</small></a></div>
+<section id="examples"><div class="eyebrow">04 / Integrations</div><h2>Try a working example</h2>
+<div class="links">
+<a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/hono.mjs" data-example="hono" aria-haspopup="dialog">Hono<small>Async header check</small><span>View code →</span></a>
+<a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/express.mjs" data-example="express" aria-haspopup="dialog">Express 5<small>Synchronous Node check</small><span>View code →</span></a>
+<a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/worker.mjs" data-example="worker" aria-haspopup="dialog">Cloudflare Workers<small>Two-key rotation</small><span>View code →</span></a>
+</div>
+<dialog aria-labelledby="file">
+  <div class="titlebar"><button class="close" aria-label="Close example" autofocus><span>×</span></button><strong id="file"></strong><span>JS</span></div>
+  <div class="setup"><code></code><button>Copy command</button></div>
+  <pre tabindex="0"><code></code></pre>
+  <div class="foot"><a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/examples" target="_blank" rel="noopener">Source on GitHub ↗</a><button aria-live="polite">Copy code</button></div>
+</dialog>
 <p class="note">Validate configuration, reject empty credentials and bound input sizes. Never ship server secrets to a browser. Your application manages expiry and revocation. No independent security audit has been performed.</p><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/SECURITY.md">Read the security model ↗</a></section>
 </main><footer class="wrap">tsscmp-js &nbsp; / &nbsp; MIT license <a href="#">Back to top ↑</a></footer>
 </body></html>
