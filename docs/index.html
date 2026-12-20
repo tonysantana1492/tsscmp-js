@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tsscmp-js · Compare secrets across JavaScript runtimes</title>
 <meta name="description" content="Compare tsscmp-js with tsscmp, Node crypto and @se-oss. Explore key rotation, runtime support, performance and integration examples.">
-<link rel="stylesheet" href="./style.css?v=npm2">
-<script src="./examples.js?v=npm2" defer></script>
-<script src="./app.js?v=npm2" defer></script>
+<link rel="stylesheet" href="./style.css?v=inline3">
+<script src="./examples.js?v=inline3" defer></script>
+<script src="./app.js?v=inline3" defer></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#523ee8"/><path d="M13 10L6 20l7 10M27 10l7 10-7 10M16 17h8m-8 6h8" stroke="white" stroke-width="3" fill="none"/></svg>tsscmp-js</a>
@@ -104,17 +104,18 @@ Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and
 <p class="note">Original GitHub v2.0.0 build, before the Node compatibility update. Median of five rounds per run. 32 ASCII characters or 32 prepared bytes on Node 24.22.1, Linux x64, Intel i7-1265U. Results vary with system load. Throughput does not establish timing guarantees.</p>
 <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/benchmarks">See latency, concurrency and methodology ↗</a></details></section>
 <section id="examples"><div class="eyebrow">04 / Integrations</div><h2>Try a working example</h2>
-<div class="links">
-<a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/hono.mjs" data-example="hono" aria-haspopup="dialog">Hono<small>Async header check</small><span>View code →</span></a>
-<a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/express.mjs" data-example="express" aria-haspopup="dialog">Express 5<small>Synchronous Node check</small><span>View code →</span></a>
-<a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/worker.mjs" data-example="worker" aria-haspopup="dialog">Cloudflare Workers<small>Two-key rotation</small><span>View code →</span></a>
+<div class="links" role="group" aria-label="Choose a framework">
+  <button type="button" data-example="hono" aria-pressed="true" aria-controls="sample">Hono<small>Async header check</small></button>
+  <button type="button" data-example="express" aria-pressed="false" aria-controls="sample">Express 5<small>Synchronous Node check</small></button>
+  <button type="button" data-example="worker" aria-pressed="false" aria-controls="sample">Cloudflare Workers<small>Two-key rotation</small></button>
 </div>
-<dialog aria-labelledby="file">
-  <div class="titlebar"><button class="close" aria-label="Close example" autofocus><span>×</span></button><strong id="file"></strong><span>JS</span></div>
-  <div class="setup"><code></code><button>Copy command</button></div>
-  <pre tabindex="0"><code></code></pre>
-  <div class="foot"><a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/examples" target="_blank" rel="noopener">Source on GitHub ↗</a><button aria-live="polite">Copy code</button></div>
-</dialog>
+<div class="console" id="sample" role="region" aria-labelledby="file">
+  <div class="titlebar"><span class="lights" aria-hidden="true"></span><strong id="file" aria-live="polite">hono.mjs</strong><span>JS</span></div>
+  <div class="setup"><code>npm install tsscmp-js hono</code><button aria-live="polite">Copy command</button></div>
+  <div class="listings"></div>
+  <div class="foot"><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/hono.mjs" target="_blank" rel="noopener">Source on GitHub ↗</a><button aria-live="polite">Copy code</button></div>
+</div>
+<noscript><a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/examples">Browse the example files on GitHub</a></noscript>
 <p class="note">Validate configuration, reject empty credentials and bound input sizes. Never ship server secrets to a browser. Your application manages expiry and revocation. No independent security audit has been performed.</p><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/SECURITY.md">Read the security model ↗</a></section>
 </main><footer class="wrap">tsscmp-js &nbsp; / &nbsp; MIT license <a href="#">Back to top ↑</a></footer>
 </body></html>

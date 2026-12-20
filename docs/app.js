@@ -27,12 +27,11 @@ document.querySelectorAll(".install, .setup").forEach(box => {
   button.addEventListener("click", () => copyText(button, box.querySelector("code"), "Copy command"));
 });
 
-const modal = document.querySelector("dialog");
-const listing = modal.querySelector("pre code");
-const copyCode = modal.querySelector(".foot button");
+const sample = document.querySelector("#sample");
+const copyCode = sample.querySelector(".foot button");
 const packages = { hono: " hono", express: " express@5", worker: "" };
 
-function highlight(source) {
+function highlight(listing, source) {
   const tokens = /"[^"\n]*"|\b(?:import|from|const|export|async|await|return|function|new|default|if|throw|typeof)\b|\b(?:\d+|null|undefined)\b/g;
   let start = 0;
   listing.replaceChildren();
@@ -47,24 +46,30 @@ function highlight(source) {
   listing.append(source.slice(start));
 }
 
-document.querySelectorAll("[data-example]").forEach(link => {
-  link.addEventListener("click", event => {
-    const name = link.dataset.example;
-    if (!modal.showModal || typeof examples === "undefined" || !examples[name] ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    modal.querySelector("#file").textContent = name + ".mjs";
-    modal.querySelector(".setup code").textContent = "npm install tsscmp-js" + packages[name];
-    modal.querySelector(".setup button").textContent = "Copy command";
-    modal.querySelector("a").href = link.href;
-    copyCode.textContent = "Copy code";
-    highlight(examples[name]);
-    modal.showModal();
-    modal.querySelector("pre").scrollTo(0, 0);
+const controls = document.querySelectorAll("[data-example]");
+const listings = Array.from(controls, button => {
+  const pre = document.createElement("pre");
+  const code = document.createElement("code");
+  highlight(code, examples[button.dataset.example]);
+  pre.append(code);
+  sample.querySelector(".listings").append(pre);
+  return pre;
+});
+
+function showExample(index) {
+  const name = controls[index].dataset.example;
+  controls.forEach((button, i) => {
+    button.setAttribute("aria-pressed", String(i === index));
+    listings[i].setAttribute("aria-hidden", String(i !== index));
   });
-});
-copyCode.addEventListener("click", () => copyText(copyCode, listing, "Copy code"));
-modal.querySelector(".close").addEventListener("click", () => modal.close());
-modal.addEventListener("click", event => {
-  if (event.target === modal) modal.close();
-});
+  sample.querySelector("#file").textContent = name + ".mjs";
+  sample.querySelector(".setup code").textContent = "npm install tsscmp-js" + packages[name];
+  sample.querySelector(".setup button").textContent = "Copy command";
+  sample.querySelector("a").href =
+    "https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/" + name + ".mjs";
+  copyCode.textContent = "Copy code";
+}
+controls.forEach((button, index) => button.addEventListener("click", () => showExample(index)));
+showExample(0);
+copyCode.addEventListener("click", () =>
+  copyText(copyCode, sample.querySelector('pre[aria-hidden="false"] code'), "Copy code"));
