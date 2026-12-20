@@ -4,3 +4,6 @@ node_modules
 dist
 .env
 /release/*.tgz
+/examples/worker-configuration.d.ts
+.wrangler/
+.dev.vars*

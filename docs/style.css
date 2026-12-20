@@ -85,7 +85,7 @@ nav a.repo{display:none}
 .install{justify-content:space-between}
 #compare th:first-child{white-space:normal}
 #compare td span{font-size:18px;color:#85879f}
-#examples{max-width:960px;margin:auto}
+#examples{max-width:1050px;margin:auto}
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 14px}
 .links button{font:650 17px system-ui,sans-serif;text-align:left;color:var(--ink);background:white;min-width:0;padding:15px 18px;border:1px solid var(--line);border-radius:12px}
 .links button:hover{border-color:var(--blue)}
@@ -132,3 +132,25 @@ nav a.repo{display:none}
   .console .line{display:inline-block;vertical-align:top;width:100%;padding-left:3ch;text-indent:-3ch}
   .console .line::before{display:none}
 }
+.guidance{display:grid;grid-template-columns:minmax(0,1fr)}
+.guidance p{grid-area:1/1;max-width:none;margin:6px 0 20px;font-size:16px}
+.guidance [aria-hidden=true]{visibility:hidden}
+.setup{min-height:64px}
+@media(max-width:600px){
+  .guidance p{font-size:14px}
+  .setup{min-height:98px}
+}
+#integrations{max-width:960px;margin:auto}
+.rotation{display:grid;grid-template-columns:2fr 3fr;gap:32px;align-items:center}
+.stages,.results>div{display:flex;align-items:center}
+.stages{border-radius:12px;padding:5px;background:#efedff}
+.stages button{flex:1;color:var(--blue);font:600 15px system-ui;padding:12px 0;border-radius:9px}
+.stages [aria-pressed=true]{color:white;background:var(--blue);box-shadow:none}
+.results>div{justify-content:space-between;border-bottom:1px solid var(--line);padding:18px 4px;font-weight:550}
+.results strong{font:600 14px system-ui;border-radius:8px;padding:5px 10px}
+.results [data-allowed=true]{color:#087752;background:#dcf7ec}
+.results [data-allowed=false]{color:#bb1930;background:#ffeaed}
+.demo{overflow:hidden}
+.demo pre{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+#stage-note{font-weight:600;color:var(--ink)}
+@media(max-width:900px){.rotation{grid-template-columns:100%;gap:20px}.results>div{padding:8px 4px}.demo pre{font-size:12px}}

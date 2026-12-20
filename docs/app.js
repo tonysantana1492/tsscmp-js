@@ -1,5 +1,5 @@
 const tabs = document.querySelectorAll(".tabs button");
-const snippets = document.querySelectorAll(".editor pre");
+const snippets = document.querySelectorAll(".hero .editor pre");
 const copy = document.querySelector("#copy");
 tabs.forEach((tab, index) => {
   tab.addEventListener("click", () => {
@@ -25,7 +25,7 @@ async function copyText(button, element, label) {
 copy.addEventListener("click", () =>
   copyText(
     copy,
-    document.querySelector(".editor pre:not([hidden]) code"),
+    document.querySelector(".hero .editor pre:not([hidden]) code"),
     "Copy snippet",
   ),
 );
@@ -38,11 +38,15 @@ document.querySelectorAll(".install, .setup").forEach((box) => {
 
 const sample = document.querySelector("#sample");
 const copyCode = sample.querySelector(".foot button");
-const packages = { hono: " hono", express: " express@5", worker: "" };
+const packages = {
+  hono: " hono",
+  express: " express@5 && npm install -D @types/express@5",
+  worker: " && npm install -D wrangler && npx wrangler types",
+};
 
 function highlight(listing, source) {
   const tokens =
-    /"[^"\n]*"|\b[a-zA-Z_$][\w$]*(?=\()|\b(?:import|from|const|export|async|await|return|function|new|default|if|throw|typeof)\b|\b(?:\d+|null|undefined)\b/g;
+    /"[^"\n]*"|\b[a-zA-Z_$][\w$]*(?=\()|\b(?:import|from|type|satisfies|string|unknown|is|const|export|async|await|return|function|new|default|if|throw|typeof|for|of)\b|\b(?:\d+|null|undefined)\b/g;
   let start = 0;
   listing.replaceChildren();
   for (const match of source.matchAll(tokens)) {
@@ -62,6 +66,7 @@ function highlight(listing, source) {
   listing.append(source.slice(start));
 }
 
+const guidance = document.querySelectorAll(".guidance p");
 const controls = document.querySelectorAll("[data-example]");
 const listings = Array.from(controls, (button) => {
   const pre = document.createElement("pre");
@@ -83,16 +88,15 @@ function showExample(index) {
   const name = controls[index].dataset.example;
   controls.forEach((button, i) => {
     button.setAttribute("aria-pressed", String(i === index));
+    guidance[i].setAttribute("aria-hidden", String(i !== index));
     listings[i].setAttribute("aria-hidden", String(i !== index));
   });
-  sample.querySelector("#file").textContent = name + ".mjs";
+  sample.querySelector("#file").textContent = name + ".ts";
   sample.querySelector(".setup code").textContent =
     "npm install tsscmp-js" + packages[name];
   sample.querySelector(".setup button").textContent = "Copy command";
   sample.querySelector("a").href =
-    "https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/" +
-    name +
-    ".mjs";
+    "https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/" + name + ".ts";
   copyCode.textContent = "Copy code";
 }
 controls.forEach((button, index) =>

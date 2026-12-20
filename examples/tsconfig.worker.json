@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022"],
+    "types": []
+  },
+  "include": ["worker.ts", "worker-configuration.d.ts", "../tests/worker-example.ts"]
+}

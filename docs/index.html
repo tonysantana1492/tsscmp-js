@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tsscmp-js · Compare secrets across JavaScript runtimes</title>
 <meta name="description" content="Compare tsscmp-js with tsscmp, Node crypto and @se-oss. Explore key rotation, runtime support, performance and integration examples.">
-<link rel="stylesheet" href="./style.css?v=compare4">
-<script src="./examples.js?v=keynames" defer></script>
-<script src="./app.js?v=compare4" defer></script>
+<link rel="stylesheet" href="./style.css?v=rotation1">
+<script src="./examples.js?v=rotation1" defer></script>
+<script src="./app.js?v=rotation1" defer></script>
+<script type="module" src="./rotation.js"></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#523ee8"/><path d="M13 10L6 20l7 10M27 10l7 10-7 10M16 17h8m-8 6h8" stroke="white" stroke-width="3" fill="none"/></svg>tsscmp-js</a>
@@ -16,8 +17,8 @@
 <section class="hero">
 <div><div class="eyebrow">v2.0.0 &nbsp; / &nbsp; TypeScript &nbsp; · &nbsp; Zero runtime dependencies</div>
 <h1>Compare secrets.<br><em>Rotate keys.</em></h1>
-<p>Keep your existing tsscmp imports on Node.js 22+. Use Web Crypto across runtimes and check up to 16 keys during rotation.</p>
-<div class="actions"><a class="primary" href="#migrate">Install from npm ↓</a><a href="#examples">View examples ↓</a></div></div>
+<p>Accept old and new keys while clients migrate. Compare strings or bytes of different lengths with the same API across JavaScript runtimes.</p>
+<div class="actions"><a class="primary" href="#migrate">Install from npm ↓</a><a href="#examples">Try key rotation ↓</a></div></div>
 <div class="editor"><div class="tabs"><button aria-pressed="true">Legacy</button><button aria-pressed="false">Rotation</button><button aria-pressed="false">Single</button><button aria-pressed="false">Sync</button></div>
 <pre><code><s>// Same import after migration</s>
 <b>const</b> compare = require(<i>"tsscmp"</i>);
@@ -63,7 +64,32 @@
 </div>
 <p class="note">The alias preserves <code>require("tsscmp")</code> and the Node ESM default import for direct dependencies. It leaves nested dependencies unchanged. Reject missing credentials first. Two undefined values match in legacy mode. Use the named functions for byte content.</p>
 <a href="https://www.npmjs.com/package/tsscmp-js">View on npm ↗</a> &nbsp; · &nbsp; <a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Release notes ↗</a></section>
-<section id="compare"><div class="eyebrow">02 / Feature comparison</div>
+<section id="examples">
+<div class="eyebrow">02 / Live example · Synthetic keys</div>
+<h2>Rotate a key without cutting off clients</h2>
+<p>One client has upgraded. Another still uses the old key. Choose a stage to see who gets access as you change the list of accepted keys.</p>
+<div class="rotation">
+<div>
+<div class="stages" role="group" aria-label="Rotation stage">
+<button aria-pressed="false">Before</button><button aria-pressed="true">During</button><button aria-pressed="false">After</button>
+</div>
+<div class="results" aria-live="polite" aria-atomic="true">
+<div>Old key <strong>Checking…</strong></div>
+<div>New key <strong>Checking…</strong></div>
+<div>Unknown key <strong>Checking…</strong></div>
+</div>
+</div>
+<div class="editor demo">
+<div class="titlebar"><span class="lights" aria-hidden="true"></span><strong>rotation.mjs</strong><span>JS</span></div>
+<pre><code></code></pre>
+<div class="foot"><span>Web Crypto</span><button aria-live="polite">Copy code</button></div>
+</div>
+</div>
+<p class="note" id="stage-note">This demo requires JavaScript and Web Crypto.</p>
+<p class="note">Runs locally with demo values. Your app sets the rotation window. If a key is compromised, remove it immediately.</p>
+<a href="#integrations">Browse TypeScript examples ↓</a>
+</section>
+<section id="compare"><div class="eyebrow">03 / Feature comparison</div>
 <h2>Which library fits your app?</h2>
 <p>Of these four libraries and APIs, only tsscmp-js lets you check up to 16 keys in one call. It covers all 11 features below.</p>
 <div class="legend"><span><img src="./icons/yes.svg" alt="Supported" width="24" height="24"> Supported</span><span><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"> Unavailable</span><span>— Unverified or not applicable</span></div>
@@ -85,7 +111,7 @@
 <p class="note">¹ Node types come from @types/node. Node Crypto refers to crypto.timingSafeEqual.
 Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and Vercel Edge VM. @se-oss refers to @se-oss/timing-safe-compare.</p>
 </section>
-<section id="bench"><div class="eyebrow">03 / Performance</div><h2>How does it compare with tsscmp?</h2>
+<section id="bench"><div class="eyebrow">04 / Performance</div><h2>How does it compare with tsscmp?</h2>
 <p>Throughput stayed within 4.5% of tsscmp across four cases. The compatibility build led in one case. Measurement ranges overlapped in all four.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Compatibility throughput"><table class="perf"><thead><tr><th>Node · characters</th><th>tsscmp 1.0.6</th><th>Compatibility build</th><th>Change</th></tr></thead>
 <tbody>
@@ -109,19 +135,29 @@ Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and
 </tbody></table></div>
 <p class="note">Original GitHub v2.0.0 build, before the Node compatibility update. Median of five rounds per run. 32 ASCII characters or 32 prepared bytes on Node 24.22.1, Linux x64, Intel i7-1265U. Results vary with system load. Throughput does not establish timing guarantees.</p>
 <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/benchmarks">See latency, concurrency and methodology ↗</a></details></section>
-<section id="examples"><div class="eyebrow">04 / Integrations</div><h2>Try a working example</h2>
+<section id="integrations"><div class="eyebrow">05 / Implementation notes</div>
+<h2>When is a dependency worth it?</h2>
+<p>For one fixed-length buffer pair, start with the native API. Use tsscmp-js when sharing a comparison policy across runtimes, accepting a small set of keys or migrating a direct tsscmp dependency.</p>
+<details id="frameworks"><summary>View tested TypeScript integrations</summary>
 <div class="links" role="group" aria-label="Choose a framework">
-  <button type="button" data-example="hono" aria-pressed="true" aria-controls="sample">Hono<small>Async header check</small></button>
-  <button type="button" data-example="express" aria-pressed="false" aria-controls="sample">Express 5<small>Synchronous Node check</small></button>
+  <button type="button" data-example="hono" aria-pressed="true" aria-controls="sample">Hono<small>Bearer Auth</small></button>
+  <button type="button" data-example="express" aria-pressed="false" aria-controls="sample">Express 5<small>Async middleware</small></button>
   <button type="button" data-example="worker" aria-pressed="false" aria-controls="sample">Cloudflare Workers<small>Two-key rotation</small></button>
 </div>
+<div class="guidance">
+  <p>Hono parses the Bearer header and sends the authentication challenge. Use its built-in token option for a static key. This example uses <code>verifyToken</code> to read a secret from the request context.</p>
+  <p>Express 5 forwards rejected promises to its error handlers. This middleware checks <code>X-API-Key</code> as a string. For fixed-size bytes in Node, the native comparison is faster.</p>
+  <p>Workers supplies the secret bindings. Check <code>X-API-Key</code> against both keys while clients migrate. Remove the previous binding to retire that key. For one fixed-size value, consider the native API.</p>
+</div>
 <div class="console" id="sample" role="region" aria-labelledby="file">
-  <div class="titlebar"><span class="lights" aria-hidden="true"></span><strong id="file" aria-live="polite">hono.mjs</strong><span>JS</span></div>
+  <div class="titlebar"><span class="lights" aria-hidden="true"></span><strong id="file" aria-live="polite">hono.ts</strong><span>TS</span></div>
   <div class="setup"><code>npm install tsscmp-js hono</code><button aria-live="polite">Copy command</button></div>
   <div class="listings"></div>
-  <div class="foot"><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/hono.mjs" target="_blank" rel="noopener">Source on GitHub ↗</a><button aria-live="polite">Copy code</button></div>
+  <div class="foot"><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/hono.ts" target="_blank" rel="noopener">Source on GitHub ↗</a><button aria-live="polite">Copy code</button></div>
 </div>
+<p class="note"><a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/examples#strict-typescript-integrations">Setup and tests ↗</a> · Strict TypeScript · Biome · Local integration tests</p>
 <noscript><a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/examples">Browse the example files on GitHub</a></noscript>
+</details>
 <p class="note">Validate configuration, reject empty credentials and bound input sizes. Never ship server secrets to a browser. Your application manages expiry and revocation. No independent security audit has been performed.</p><a href="https://github.com/tonysantana1492/tsscmp-js/blob/main/SECURITY.md">Read the security model ↗</a></section>
 </main><footer class="wrap">tsscmp-js &nbsp; / &nbsp; MIT license <a href="#">Back to top ↑</a></footer>
 </body></html>

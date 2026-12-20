@@ -3,6 +3,7 @@ import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
+/** @param {string} source */
 export function runWorker(source) {
   const cwd = mkdtempSync(join(tmpdir(), "tsscmp-"));
   try {

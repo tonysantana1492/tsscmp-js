@@ -4,9 +4,11 @@
 [![npm](https://img.shields.io/npm/v/tsscmp-js)](https://www.npmjs.com/package/tsscmp-js)
 [![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-Compare API keys and other opaque secrets across JavaScript runtimes. Check
-one key or accept a small set during rotation. TypeScript declarations, ESM,
-CommonJS and zero runtime dependencies.
+Accept both keys while clients migrate, then remove the old one. Compare
+strings or bytes of different lengths with one API across runtimes.
+Keep existing tsscmp imports on Node.js 22+. Zero runtime dependencies.
+
+**[Try the live rotation demo](https://tonysantana1492.github.io/tsscmp-js/#examples)**
 
 ## Install from [npm](https://www.npmjs.com/package/tsscmp-js)
 
@@ -43,7 +45,7 @@ contents. Use the named APIs for byte comparison, strict validation and
 portable code. When installing under the alias, import those APIs from
 `tsscmp` and `tsscmp/node` instead of the package names shown below.
 
-**[Explore the comparison and examples →](https://tonysantana1492.github.io/tsscmp-js/#examples)**
+[Compare features and performance](https://tonysantana1492.github.io/tsscmp-js/#compare)
 
 ## Compare libraries
 
@@ -147,15 +149,28 @@ const matches = timingSafeCompareSync(
 );
 ```
 
-## Integration examples
+## When to use tsscmp-js
 
-| Example | What it demonstrates |
-| --- | --- |
-| [Hono](./examples/hono.mjs) | Read a secret binding and await a comparison |
-| [Express 5](./examples/express.mjs) | Validate configuration at startup and check a header synchronously |
-| [Cloudflare Workers](./examples/worker.mjs) | Accept a previous key while clients migrate |
+If your inputs are already equal-size byte arrays on Node or Workers, the
+native comparison is a good fit. For a static Bearer token, Hono already
+offers middleware. Consider tsscmp-js when you want the same string and
+byte API across runtimes, a small rotation window, or a migration from
+tsscmp without changing direct imports. It does not issue, expire or
+revoke keys.
 
-[Run the examples locally](./examples/README.md) with synthetic keys.
+### Test the implementation
+
+The [TypeScript examples](./examples/README.md) cover Bearer challenges,
+asynchronous middleware and key rotation. [View the code on Pages](https://tonysantana1492.github.io/tsscmp-js/#integrations).
+The repository tools require Node 22.19+ or Node 24.
+
+```sh
+npm ci
+npm run test:examples
+```
+
+This runs strict TypeScript, Biome, HTTP tests and a local Worker.
+The examples are development-only. Frameworks do not require this package.
 
 ## Performance
 
