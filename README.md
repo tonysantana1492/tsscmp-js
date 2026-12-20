@@ -1,79 +1,130 @@
-# tsscmp-js 2.0
+# tsscmp-js
 
-Compare API keys and other opaque secrets with Web Crypto. TypeScript, ESM and CommonJS, with zero runtime dependencies.
+[![Tests](https://github.com/tonysantana1492/tsscmp-js/actions/workflows/test.yml/badge.svg)](https://github.com/tonysantana1492/tsscmp-js/actions/workflows/test.yml)
+[![npm](https://img.shields.io/npm/v/tsscmp-js)](https://www.npmjs.com/package/tsscmp-js)
+[![License](https://img.shields.io/badge/license-MIT-blue)](./LICENSE)
 
-Install with `npm install tsscmp-js@2`. Build from source with Node.js 22+ and npm.
+Compare API keys and other opaque secrets across JavaScript runtimes. Check
+one key or accept a small set during rotation. TypeScript declarations, ESM,
+CommonJS and zero runtime dependencies.
 
 ```sh
-npm ci
-npm test
+npm install tsscmp-js@2
 ```
 
-## Compare a token
+## Verify a request
 
 ```ts
 import { timingSafeCompare } from "tsscmp-js";
 
 export async function authorized(request: Request, expected: string) {
   const token = request.headers.get("x-api-key");
-  if (!token || !expected) return false;
+  if (!expected || !token || token.length > 256) return false;
   return await timingSafeCompare(token, expected);
 }
 ```
 
-**Always await the result.** A Promise is truthy, even when it resolves to false.
-Validate configuration separately. Two empty strings compare equal.
+**Always await the portable API.** A Promise is truthy even if it resolves to
+false. Deny access on errors. Validate configuration separately because two
+empty strings compare equal. The 256-character limit is an example policy.
 
-## Rotate a key
+## Choose an API
+
+| Import | Function | Result | Use case |
+| --- | --- | --- | --- |
+| `tsscmp-js` | `timingSafeCompare(a, b)` | `Promise<boolean>` | One secret with Web Crypto |
+| `tsscmp-js` | `timingSafeCompareAny(input, keys)` | `Promise<boolean>` | Up to 16 active secrets |
+| `tsscmp-js/node` | `timingSafeCompareSync(a, b)` | `boolean` | Synchronous Node code |
+
+Use strings together or byte arrays together. Node Buffers are supported.
+Different lengths return false. Mixed types raise TypeError. Strings preserve
+JavaScript code units without Unicode normalization. Byte inputs are copied
+before asynchronous work begins.
+
+### Rotate a key
 
 ```ts
 import { timingSafeCompareAny } from "tsscmp-js";
 
-const active = previousKey ? [currentKey, previousKey] : [currentKey];
-const allowed = Boolean(currentKey && token) && await timingSafeCompareAny(token, active);
+export async function accepts(token: string, current: string, previous?: string) {
+  if (!current || !token || token.length > 256) return false;
+  const keys = previous ? [current, previous] : [current];
+  return await timingSafeCompareAny(token, keys);
+}
 ```
 
-Use a trusted list of up to 16 secrets. An empty list returns false. A larger list rejects with RangeError. All configured candidates are verified on a successful call.
+Keep the previous key only during a planned transition. Remove it from
+configuration to retire it. All entries are verified on a successful call.
+An empty list returns false. More than 16 entries reject with RangeError.
+The caller manages expiry, revocation and distribution of keys.
 
-## Synchronous Node.js migration
+### Migrate from 1.x or tsscmp
 
-When migrating synchronous callers of the original tsscmp package, use the Node-only entry point.
+Existing tsscmp-js string callers can keep the named import and await.
+Version 2 supports Node.js 22+ and rejects implicit conversions. For synchronous
+callers of the original tsscmp package, use the Node entry point.
 
 ```js
 const { timingSafeCompareSync } = require("tsscmp-js/node");
 const matches = timingSafeCompareSync(Buffer.of(1), Uint8Array.of(1));
 ```
 
-Existing tsscmp-js 1.x string callers can keep their named import and await.
-Version 2 requires Node.js 22+ for supported Node deployments and rejects implicit conversions.
+## Integration examples
 
-## Contract and limits
+| Example | What it demonstrates |
+| --- | --- |
+| [Hono](./examples/hono.mjs) | Read a secret binding and await a comparison |
+| [Express 5](./examples/express.mjs) | Validate configuration at startup and check a header synchronously |
+| [Cloudflare Workers](./examples/worker.mjs) | Accept a previous key while clients migrate |
 
-- Pass strings together or Uint8Arrays together, including Node Buffers. Invalid types raise TypeError. Different lengths compare unequal.
-- String equality preserves JS code units without Unicode normalization. Byte views are copied before asynchronous work starts.
-- The portable API requires Web Crypto with HMAC-SHA-256. Missing support or provider failures reject the promise. Deny access on errors.
-- The portable test script runs with Bun and Deno after building. See the local runtime checks below.
+[Run the examples locally](./examples/README.md) with synthetic keys.
 
-See [security assumptions](SECURITY.md) before integrating.
+## Performance
 
-MIT. Inspired by [suryagh/tsscmp](https://github.com/suryagh/tsscmp).
+Median throughput across five rounds, in operations per second, for 32 ASCII
+characters or 32 prepared bytes on Node 24.22.1, Linux x64, Intel i7-1265U.
 
-## Runtime checks
+| Serial operation | Run 1 | Run 2 |
+| --- | ---: | ---: |
+| Node crypto.timingSafeEqual, equal-size bytes | 6,590,319 | 18,059,701 |
+| @se-oss/timing-safe-compare, strings | 2,088,439 | 4,883,372 |
+| tsscmp, strings | 40,318 | 122,031 |
+| tsscmp-js sync, strings | 38,163 | 94,700 |
+| tsscmp-js portable, strings | 6,152 | 11,709 |
+| tsscmp-js portable, 16 keys per call | 3,113 | 10,317 |
 
-After npm test, run the same portable cases in each environment.
+For fixed-length bytes already available in Node, the native primitive is
+the fastest option here. tsscmp-js generates a fresh HMAC key per call and
+supports unequal lengths. The portable API also awaits Web Crypto operations.
+The runs show substantial variability. Use [the complete benchmark](./benchmarks/README.md)
+for latency percentiles, concurrent calls, larger inputs and reproduction steps.
+
+## Security and runtime support
+
+Read the [security model](./SECURITY.md) before deployment. Runtime can depend
+on input length and candidate count. No independent audit has been performed.
+Use dedicated password verification for stored passwords. Keep server secrets
+out of browser code.
+
+The portable API requires Web Crypto with HMAC-SHA-256. Use a secure context
+in browsers and invoke the API inside a Worker event handler. Local checks
+cover Node 22 and 24, Bun, Deno, Chromium, Firefox, WebKit, Microsoft Edge,
+Cloudflare workerd and Vercel Edge VM. Safari and hosted edge deployments
+were not tested directly.
+
+## Development
 
 ```sh
+npm ci
+npm test
 bun tests/portable.mjs
 deno run tests/portable.mjs
 npx playwright install --with-deps chromium firefox webkit
 npm run test:runtimes
+npm run bench
 ```
 
-Set EDGE_PATH to a Microsoft Edge executable to include that browser.
+Set EDGE_PATH to a Microsoft Edge executable to include it in the browser run.
 WEBKIT_PATH optionally selects a compatible Playwright WebKit launcher.
-The browser suite needs a secure context. Workers must invoke the API inside
-a request or another event handler.
 
-Local verification covered Node 22 and 24, Bun, Deno, Chromium, Firefox,
-WebKit, Microsoft Edge, Cloudflare workerd and Vercel Edge VM.
-WebKit coverage does not certify Safari. Edge checks use local runtimes.
+[MIT](./LICENSE) · Inspired by [suryagh/tsscmp](https://github.com/suryagh/tsscmp).

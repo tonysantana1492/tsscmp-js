@@ -1,10 +1,7 @@
+import { runWorker } from "./workerd.mjs";
 import { build } from "esbuild";
 import { chromium, firefox, webkit } from "playwright";
 import { EdgeVM } from "@edge-runtime/vm";
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
 import assert from "node:assert/strict";
 import test from "node:test";
 
@@ -39,19 +36,5 @@ test("Vercel Edge VM", async () => {
   assert.equal(await new EdgeVM().evaluate(source + "\nsuite.check()"), "passed");
 });
 test("Cloudflare workerd", () => {
-  const cwd = mkdtempSync(join(tmpdir(), "tsscmp-"));
-  try {
-    writeFileSync(join(cwd, "worker.js"), source + "\nexport default { async test() { await suite.check(); } };");
-    writeFileSync(join(cwd, "test.capnp"), `
-      using Workerd = import "/workerd/workerd.capnp";
-      const config :Workerd.Config = (services = [(name = "suite", worker = (
-        compatibilityDate = "2025-10-01",
-        modules = [(name = "worker", esModule = embed "worker.js")]
-      ))]);`);
-    execFileSync(resolve("node_modules/.bin/workerd"), ["test", "test.capnp"], {
-      cwd, env: { ...process.env, PWD: cwd }, stdio: "inherit", timeout: 20000,
-    });
-  } finally {
-    rmSync(cwd, { recursive: true, force: true });
-  }
+  runWorker(source + "\nexport default { async test() { await suite.check(); } };");
 });

@@ -18,7 +18,9 @@
     "lint": "tsc",
     "test": "npm run lint && npm run build && node --test tests/*.test.mjs",
     "prepack": "npm run build",
-    "test:runtimes": "node --test tests/runtimes.mjs"
+    "test:runtimes": "node --test tests/runtimes.mjs",
+    "bench": "npm run build && node benchmarks/run.mjs && node benchmarks/concurrency.mjs",
+    "test:examples": "npm run build && node --test tests/examples.test.mjs"
   },
   "repository": {
     "type": "git",
@@ -34,9 +36,13 @@
   "license": "MIT",
   "devDependencies": {
     "@edge-runtime/vm": "^5.0.0",
+    "@se-oss/timing-safe-compare": "1.0.0",
     "@types/node": "^22",
     "esbuild": "0.27.2",
+    "express": "5.3.0",
+    "hono": "5.0.3",
     "playwright": "^1.66.1",
+    "tsscmp": "1.0.6",
     "tsup": "^8.0.2",
     "typescript": "^5.9.3",
     "workerd": "^1.20261217.1"
