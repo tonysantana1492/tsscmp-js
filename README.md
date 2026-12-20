@@ -47,6 +47,14 @@ portable code. When installing under the alias, import those APIs from
 
 [Compare features and performance](https://tonysantana1492.github.io/tsscmp-js/#compare)
 
+### Migration tests
+
+[View the compatibility matrix](https://tonysantana1492.github.io/tsscmp-js/#compatibility)
+for Keygrip, basic-auth-connect, koa-basic-auth and csrf. We ran the
+upstream tests on Node 22 and 24 with each comparator using the same
+[locked test environment](migration/). Check your own supported Node
+versions and run your suite before adopting the alias.
+
 ## Compare libraries
 
 | Feature | **tsscmp-js 2.0** | [tsscmp 1.0.6](https://github.com/suryagh/tsscmp) | [`@se-oss/timing-safe-compare` 1.0.0](https://github.com/shahradelahi/timing-safe-compare) | [Node Crypto 24](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b) |

@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-20",
+  "results": [
+    {
+      "name": "keygrip",
+      "version": "1.1.0",
+      "repo": "crypto-utils/keygrip",
+      "commit": "8c1174d6aab9e2284a5305ab4b7a417984e65dda",
+      "node": "22.24.0",
+      "total": 18,
+      "baseline": {
+        "package": "tsscmp@1.0.6",
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      },
+      "alias": {
+        "package": "tsscmp-js@2.0.0",
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "keygrip",
+      "version": "1.1.0",
+      "repo": "crypto-utils/keygrip",
+      "commit": "8c1174d6aab9e2284a5305ab4b7a417984e65dda",
+      "node": "24.22.1",
+      "total": 18,
+      "baseline": {
+        "package": "tsscmp@1.0.6",
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      },
+      "alias": {
+        "package": "tsscmp-js@2.0.0",
+        "passed": 18,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "basic-auth-connect",
+      "version": "1.1.0",
+      "repo": "expressjs/basic-auth-connect",
+      "commit": "45decb39d56845cc1f122065f4496168c6173339",
+      "node": "22.24.0",
+      "total": 15,
+      "baseline": {
+        "package": "tsscmp@1.0.6",
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      },
+      "alias": {
+        "package": "tsscmp-js@2.0.0",
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "basic-auth-connect",
+      "version": "1.1.0",
+      "repo": "expressjs/basic-auth-connect",
+      "commit": "45decb39d56845cc1f122065f4496168c6173339",
+      "node": "24.22.1",
+      "total": 15,
+      "baseline": {
+        "package": "tsscmp@1.0.6",
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      },
+      "alias": {
+        "package": "tsscmp-js@2.0.0",
+        "passed": 15,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "koa-basic-auth",
+      "version": "4.0.0",
+      "repo": "koajs/basic-auth",
+      "commit": "453d2d51bc2a5904746f572f00c4eb0c918bb8b9",
+      "node": "22.24.0",
+      "total": 5,
+      "baseline": {
+        "package": "tsscmp@1.0.6",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "alias": {
+        "package": "tsscmp-js@2.0.0",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "koa-basic-auth",
+      "version": "4.0.0",
+      "repo": "koajs/basic-auth",
+      "commit": "453d2d51bc2a5904746f572f00c4eb0c918bb8b9",
+      "node": "24.22.1",
+      "total": 5,
+      "baseline": {
+        "package": "tsscmp@1.0.6",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      },
+      "alias": {
+        "package": "tsscmp-js@2.0.0",
+        "passed": 5,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "csrf",
+      "version": "3.1.0",
+      "repo": "pillarjs/csrf",
+      "commit": "775fb78ebc9ab5fda902c8cc27f8d16eb7066e8f",
+      "node": "22.24.0",
+      "total": 24,
+      "baseline": {
+        "package": "tsscmp@1.0.6",
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0
+      },
+      "alias": {
+        "package": "tsscmp-js@2.0.0",
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "name": "csrf",
+      "version": "3.1.0",
+      "repo": "pillarjs/csrf",
+      "commit": "775fb78ebc9ab5fda902c8cc27f8d16eb7066e8f",
+      "node": "24.22.1",
+      "total": 24,
+      "baseline": {
+        "package": "tsscmp@1.0.6",
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0
+      },
+      "alias": {
+        "package": "tsscmp-js@2.0.0",
+        "passed": 24,
+        "failed": 0,
+        "skipped": 0
+      }
+    }
+  ]
+}

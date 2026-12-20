@@ -1,0 +1,25 @@
+name: Migration tests
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['migration/**', '.github/workflows/migration.yml']
+permissions:
+  contents: read
+jobs:
+  upstream:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run migration:check
+      - run: npm run migration:test
+      - name: Check published counts against the new run
+        run: |
+          git show HEAD:docs/migration.json > "$RUNNER_TEMP/published.json"
+          node -e "require('node:assert/strict').deepEqual(require('./docs/migration.json').results, require(process.env.RUNNER_TEMP + '/published.json').results)"

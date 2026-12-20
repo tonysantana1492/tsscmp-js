@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tsscmp-js · Compare secrets across JavaScript runtimes</title>
 <meta name="description" content="Compare tsscmp-js with tsscmp, Node crypto and @se-oss. Explore key rotation, runtime support, performance and integration examples.">
-<link rel="stylesheet" href="./style.css?v=rotation1">
+<link rel="stylesheet" href="./style.css?v=migration1">
 <script src="./examples.js?v=rotation1" defer></script>
 <script src="./app.js?v=rotation1" defer></script>
 <script type="module" src="./rotation.js"></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#523ee8"/><path d="M13 10L6 20l7 10M27 10l7 10-7 10M16 17h8m-8 6h8" stroke="white" stroke-width="3" fill="none"/></svg>tsscmp-js</a>
-<a href="#compare">Compare</a><a href="#bench">Benchmarks</a><a class="repo" href="https://github.com/tonysantana1492/tsscmp-js">GitHub ↗</a></nav></header>
+<a class="migration-link" href="#compatibility">Migration</a><a href="#compare">Compare</a><a href="#bench">Benchmarks</a><a class="repo" href="https://github.com/tonysantana1492/tsscmp-js">GitHub ↗</a></nav></header>
 <main class="wrap">
 <section class="hero">
 <div><div class="eyebrow">v2.0.0 &nbsp; / &nbsp; TypeScript &nbsp; · &nbsp; Zero runtime dependencies</div>
@@ -63,7 +63,7 @@
 <div><h3>Migrate from tsscmp</h3><div class="install"><code>npm install tsscmp@npm:tsscmp-js@2</code><button aria-live="polite">Copy command</button></div></div>
 </div>
 <p class="note">The alias preserves <code>require("tsscmp")</code> and the Node ESM default import for direct dependencies. It leaves nested dependencies unchanged. Reject missing credentials first. Two undefined values match in legacy mode. Use the named functions for byte content.</p>
-<a href="https://www.npmjs.com/package/tsscmp-js">View on npm ↗</a> &nbsp; · &nbsp; <a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Release notes ↗</a></section>
+<a href="https://www.npmjs.com/package/tsscmp-js">View on npm ↗</a> &nbsp; · &nbsp; <a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Release notes ↗</a> &nbsp; · &nbsp; <a href="#compatibility">See migration tests ↓</a></section>
 <section id="examples">
 <div class="eyebrow">02 / Live example · Synthetic keys</div>
 <h2>Rotate a key without cutting off clients</h2>
@@ -135,7 +135,28 @@ Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and
 </tbody></table></div>
 <p class="note">Original GitHub v2.0.0 build, before the Node compatibility update. Median of five rounds per run. 32 ASCII characters or 32 prepared bytes on Node 24.22.1, Linux x64, Intel i7-1265U. Results vary with system load. Throughput does not establish timing guarantees.</p>
 <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/benchmarks">See latency, concurrency and methodology ↗</a></details></section>
-<section id="integrations"><div class="eyebrow">05 / Implementation notes</div>
+<section id="compatibility">
+<div class="eyebrow">05 / Migration tests</div>
+<h2>Do existing tests still pass?</h2>
+<p>We ran each project’s own tests twice on each Node.js version. We kept the source and test tools fixed and changed only the package loaded by <code>require("tsscmp")</code>.</p>
+<!-- migration:start -->
+<p class="note">Tested 2026-12-20 (UTC) · Passed / total · Node.js on Alpine Linux</p>
+<div class="scroll" role="region" aria-label="Migration results" tabindex="0">
+<table><thead><tr><th>Project</th><th>Node.js</th><th>tsscmp 1.0.6</th><th>tsscmp-js 2.0.0</th></tr></thead>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/crypto-utils/keygrip/tree/8c1174d6aab9e2284a5305ab4b7a417984e65dda">keygrip ↗</a><br><small>v1.1.0</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/expressjs/basic-auth-connect/tree/45decb39d56845cc1f122065f4496168c6173339">basic-auth-connect ↗</a><br><small>v1.1.0</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/koajs/basic-auth/tree/453d2d51bc2a5904746f572f00c4eb0c918bb8b9">koa-basic-auth ↗</a><br><small>v4.0.0</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/pillarjs/csrf/tree/775fb78ebc9ab5fda902c8cc27f8d16eb7066e8f">csrf ↗</a><br><small>v3.1.0</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td></tr></tbody>
+</table></div>
+<!-- migration:end -->
+<p class="note">These independent runs use a shared Mocha setup. They cover the linked revisions only. Projects supporting Node.js below 22 would need to keep a compatible alternative. Results do not imply adoption or endorsement.</p>
+<a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/migration">Reproduce the tests ↗</a> &nbsp; · &nbsp; <a href="./migration.json">View JSON ↗</a>
+</section>
+<section id="integrations"><div class="eyebrow">06 / Implementation notes</div>
 <h2>When is a dependency worth it?</h2>
 <p>For one fixed-length buffer pair, start with the native API. Use tsscmp-js when sharing a comparison policy across runtimes, accepting a small set of keys or migrating a direct tsscmp dependency.</p>
 <details id="frameworks"><summary>View tested TypeScript integrations</summary>

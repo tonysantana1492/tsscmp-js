@@ -154,3 +154,8 @@ nav a.repo{display:none}
 .demo pre{font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
 #stage-note{font-weight:600;color:var(--ink)}
 @media(max-width:900px){.rotation{grid-template-columns:100%;gap:20px}.results>div{padding:8px 4px}.demo pre{font-size:12px}}
+#compatibility td img{vertical-align:middle;margin-right:6px}
+#compatibility th small{color:#62647a}
+#compatibility thead th:nth-child(n+3){text-align:center}
+#compatibility td:last-child{background:#f4f2ff;font-weight:650}
+@media(max-width:860px){nav .migration-link{display:none}}
