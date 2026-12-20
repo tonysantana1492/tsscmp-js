@@ -98,3 +98,25 @@ tsscmp-js 2.0.0, tsscmp 1.0.6 and @se-oss/timing-safe-compare 1.0.0.
 | rotation | 1 | 17261 |
 | rotation | 8 | 36603 |
 | rotation | 32 | 39041 |
+
+## Node compatibility entry
+
+Run `npm run bench:compat` with the dependencies installed by `npm ci`.
+The original release tables above predate this optimization. This benchmark
+compares the pinned tsscmp 1.0.6, the callable Node export and the named
+synchronous function. All three receive the same ASCII strings with an even
+mix of matches and mismatches. Each case has one warm-up and nine measured
+rounds of at least 200 ms, in batches of 256. Starting order rotates each round.
+
+Median operations per second on Linux x64, Intel Core i7-1265U.
+
+| Node | Characters | Original | Callable Node export | Named sync |
+| --- | ---: | ---: | ---: | ---: |
+| 22.24.0 | 32 | 204,217 | 197,801 | 197,893 |
+| 22.24.0 | 256 | 187,912 | 181,123 | 177,421 |
+| 24.22.1 | 32 | 167,627 | 169,945 | 168,618 |
+| 24.22.1 | 256 | 163,520 | 156,242 | 157,424 |
+
+The measured ranges overlap in every pair. The small lead for the callable
+export at 32 characters on Node 24 did not generalize. Do not assume an
+improvement over the original in production.

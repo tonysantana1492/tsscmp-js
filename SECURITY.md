@@ -35,3 +35,17 @@ credentials or sensitive deployment data in public issues.
 
 References include the [Web Crypto specification](https://www.w3.org/TR/WebCryptoAPI/)
 and [Node crypto documentation](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b).
+
+## Node compatibility entry
+
+The Node default export and callable CommonJS export retain the original
+tsscmp convention of converting both inputs to strings and requiring strict
+identity after the tag comparison. Use only trusted primitives. Conversion
+may run user-defined code. Missing values can match each other, including
+two undefined values. Reject missing or empty credentials before comparing.
+Use the named functions to reject unsupported types and compare byte contents.
+
+The synchronous implementation sends strings to Node HMAC using UTF-16LE
+to preserve every JavaScript code unit. Each call still obtains 32 fresh
+random bytes, computes both SHA-256 HMACs and compares the fixed-size tags
+with timingSafeEqual. Failures propagate. No keys or tags are cached.

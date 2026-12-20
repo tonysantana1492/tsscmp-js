@@ -8,9 +8,33 @@ Compare API keys and other opaque secrets across JavaScript runtimes. Check
 one key or accept a small set during rotation. TypeScript declarations, ESM,
 CommonJS and zero runtime dependencies.
 
+## Migrate a direct tsscmp dependency on Node.js 22+
+
+The compatibility entry is in this checkout. The original GitHub v2.0.0
+archive predates it. Once the compatible build reaches npm, install it
+under the existing name in your application.
+
 ```sh
-npm install https://github.com/tonysantana1492/tsscmp-js/releases/download/v2.0.0/tsscmp-js-2.0.0.tgz
+npm install tsscmp@npm:tsscmp-js@2
 ```
+
+Existing CommonJS callers keep the same synchronous boolean result.
+
+```js
+const compare = require("tsscmp");
+const valid = compare("expected", "received"); // false, never a Promise
+```
+
+Node ESM callers can keep `import compare from "tsscmp"`. The alias only
+changes the direct dependency. It does not replace nested copies or support
+private imports such as `tsscmp/lib/index`. Use NodeNext resolution for
+TypeScript consumers of the callable entry.
+
+**Check for missing credentials first.** As in tsscmp 1.0.6, two undefined
+values compare equal. Separate buffers compare unequal even with identical
+contents. Use the named APIs for byte comparison, strict validation and
+portable code. When installing under the alias, import those APIs from
+`tsscmp` and `tsscmp/node` instead of the package names shown below.
 
 **[Explore the comparison and examples →](https://tonysantana1492.github.io/tsscmp-js/)**
 
@@ -76,11 +100,10 @@ configuration to retire it. All entries are verified on a successful call.
 An empty list returns false. More than 16 entries reject with RangeError.
 The caller manages expiry, revocation and distribution of keys.
 
-### Migrate from 1.x or tsscmp
+### Named APIs for new code and tsscmp-js 1.x
 
 Existing tsscmp-js string callers can keep the named import and await.
-Version 2 supports Node.js 22+ and rejects implicit conversions. For synchronous
-callers of the original tsscmp package, use the Node entry point.
+The named functions reject implicit conversions. For synchronous byte comparisons on Node.js 22+, use the Node entry point.
 
 ```js
 const { timingSafeCompareSync } = require("tsscmp-js/node");
@@ -98,6 +121,14 @@ const matches = timingSafeCompareSync(Buffer.of(1), Uint8Array.of(1));
 [Run the examples locally](./examples/README.md) with synthetic keys.
 
 ## Performance
+
+The [compatibility benchmark](./benchmarks/README.md#node-compatibility-entry)
+compares the new callable export with tsscmp 1.0.6 in alternating order.
+Results were close, with no consistent speed advantage across Node versions.
+
+### Earlier v2.0.0 release measurements
+
+The following runs predate the native UTF-16 optimization and callable export.
 
 Median throughput across five rounds, in operations per second, for 32 ASCII
 characters or 32 prepared bytes on Node 24.22.1, Linux x64, Intel i7-1265U.
@@ -139,6 +170,8 @@ bun tests/portable.mjs
 deno run tests/portable.mjs
 npx playwright install --with-deps chromium firefox webkit
 npm run test:runtimes
+npm run test:package
+npm run bench:compat
 npm run bench
 ```
 
