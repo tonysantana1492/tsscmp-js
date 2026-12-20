@@ -28,6 +28,7 @@ Existing CommonJS callers keep the same synchronous boolean result.
 
 ```js
 const compare = require("tsscmp");
+
 const valid = compare("expected", "received"); // false, never a Promise
 ```
 
@@ -46,21 +47,25 @@ portable code. When installing under the alias, import those APIs from
 
 ## Compare libraries
 
-| Feature | [tsscmp 1.0.6](https://github.com/suryagh/tsscmp) | [`@se-oss/timing-safe-compare` 1.0.0](https://github.com/shahradelahi/timing-safe-compare) | [Node Crypto 24](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b) | **tsscmp-js 2.0** |
+| Feature | **tsscmp-js 2.0** | [tsscmp 1.0.6](https://github.com/suryagh/tsscmp) | [`@se-oss/timing-safe-compare` 1.0.0](https://github.com/shahradelahi/timing-safe-compare) | [Node Crypto 24](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b) |
 | --- | :---: | :---: | :---: | :---: |
-| String comparison | ✅ | ✅ | ❌ | ✅ |
-| Uint8Array comparison | — | ✅ | ✅ | ✅ |
-| TypeScript support¹ | ❌ | ✅ | ✅ | ✅ |
-| Synchronous API | ✅ | ✅ | ✅ | ✅ |
-| Asynchronous API | ❌ | ❌ | ❌ | ✅ |
-| Portable Web Crypto implementation | ❌ | — | ❌ | ✅ |
-| Browser support | ❌ | ✅ | ❌ | ✅ |
-| Multiple secrets per call | ❌ | ❌ | ❌ | ✅ |
-| Unequal byte lengths without throwing | — | ❌ | ❌ | ✅ |
-| Reproducible project benchmarks | — | — | — | ✅ |
-| Locally verified Edge compatibility | — | — | — | ✅ |
+| String comparison | ![Yes][included] | ![Yes][yes] | ![Yes][yes] | ![No][no] |
+| Uint8Array comparison | ![Yes][included] | — | ![Yes][yes] | ![Yes][yes] |
+| TypeScript support¹ | ![Yes][included] | ![No][no] | ![Yes][yes] | ![Yes][yes] |
+| Synchronous API | ![Yes][included] | ![Yes][yes] | ![Yes][yes] | ![Yes][yes] |
+| Asynchronous API | ![Yes][included] | ![No][no] | ![No][no] | ![No][no] |
+| Portable Web Crypto implementation | ![Yes][included] | ![No][no] | — | ![No][no] |
+| Browser support | ![Yes][included] | ![No][no] | ![Yes][yes] | ![No][no] |
+| Multiple secrets per call | ![Yes][included] | ![No][no] | ![No][no] | ![No][no] |
+| Unequal byte lengths without throwing | ![Yes][included] | — | ![No][no] | ![No][no] |
+| Reproducible project benchmarks | ![Yes][included] | — | — | — |
+| Locally verified Edge compatibility | ![Yes][included] | — | — | — |
 
-✅ Supported · ❌ Unavailable in the compared API · — Not verified or not applicable.
+![Yes][yes] Supported · ![No][no] Unavailable in the compared API · — Not verified or not applicable.
+
+[yes]: https://raw.githubusercontent.com/tonysantana1492/tsscmp-js/main/docs/icons/yes.svg
+[included]: https://raw.githubusercontent.com/tonysantana1492/tsscmp-js/main/docs/icons/included.svg
+[no]: https://raw.githubusercontent.com/tonysantana1492/tsscmp-js/main/docs/icons/no.svg
 
 ¹ Node types come from @types/node. Node Crypto refers to crypto.timingSafeEqual.
 Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and Vercel Edge VM.
@@ -72,9 +77,16 @@ For fixed-size Node buffers, the native function is fastest in [our benchmarks](
 ```ts
 import { timingSafeCompare } from "tsscmp-js";
 
-export async function authorized(request: Request, expected: string) {
+export async function authorized(
+  request: Request,
+  expected: string,
+) {
   const token = request.headers.get("x-api-key");
-  if (!expected || !token || token.length > 256) return false;
+
+  if (!expected || !token || token.length > 256) {
+    return false;
+  }
+
   return await timingSafeCompare(token, expected);
 }
 ```
@@ -101,9 +113,17 @@ before asynchronous work begins.
 ```ts
 import { timingSafeCompareAny } from "tsscmp-js";
 
-export async function accepts(token: string, current: string, previous?: string) {
-  if (!current || !token || token.length > 256) return false;
+export async function accepts(
+  token: string,
+  current: string,
+  previous?: string,
+) {
+  if (!current || !token || token.length > 256) {
+    return false;
+  }
+
   const keys = previous ? [current, previous] : [current];
+
   return await timingSafeCompareAny(token, keys);
 }
 ```
@@ -120,7 +140,11 @@ The named functions reject implicit conversions. For synchronous byte comparison
 
 ```js
 const { timingSafeCompareSync } = require("tsscmp-js/node");
-const matches = timingSafeCompareSync(Buffer.of(1), Uint8Array.of(1));
+
+const matches = timingSafeCompareSync(
+  Buffer.of(1),
+  Uint8Array.of(1),
+);
 ```
 
 ## Integration examples

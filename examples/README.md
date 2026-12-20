@@ -17,7 +17,13 @@ occupies the event loop, so measure it under your expected load.
 After building, start a local server with a disposable fixture.
 
 ```sh
-node --input-type=module -e 'import { createApp } from "./examples/express.mjs"; createApp("local-demo").listen(3000,"127.0.0.1")'
+node --input-type=module <<'JS'
+import { createApp } from "./examples/express.mjs";
+
+const app = createApp("local-demo");
+
+app.listen(3000, "127.0.0.1");
+JS
 ```
 
 From another terminal, expect 204 followed by 401.
@@ -35,9 +41,12 @@ Pass bindings directly to Hono to exercise the route without a server.
 ```sh
 node --input-type=module <<'JS'
 import app from "./examples/hono.mjs";
-const response = await app.request("/private", {
-  headers: { "X-API-Key": "local-demo" }
-}, { API_KEY: "local-demo" });
+
+const env = { API_KEY: "local-demo" };
+const headers = { "X-API-Key": "local-demo" };
+
+const response = await app.request("/private", { headers }, env);
+
 console.log(response.status); // 204
 JS
 ```

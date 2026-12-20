@@ -18,13 +18,22 @@ async function copyText(button, element, label) {
     window.getSelection().selectAllChildren(element);
     button.textContent = "Selected";
   }
-  setTimeout(() => { button.textContent = label; }, 2000);
+  setTimeout(() => {
+    button.textContent = label;
+  }, 2000);
 }
 copy.addEventListener("click", () =>
-  copyText(copy, document.querySelector(".editor pre:not([hidden]) code"), "Copy snippet"));
-document.querySelectorAll(".install, .setup").forEach(box => {
+  copyText(
+    copy,
+    document.querySelector(".editor pre:not([hidden]) code"),
+    "Copy snippet",
+  ),
+);
+document.querySelectorAll(".install, .setup").forEach((box) => {
   const button = box.querySelector("button");
-  button.addEventListener("click", () => copyText(button, box.querySelector("code"), "Copy command"));
+  button.addEventListener("click", () =>
+    copyText(button, box.querySelector("code"), "Copy command"),
+  );
 });
 
 const sample = document.querySelector("#sample");
@@ -32,13 +41,20 @@ const copyCode = sample.querySelector(".foot button");
 const packages = { hono: " hono", express: " express@5", worker: "" };
 
 function highlight(listing, source) {
-  const tokens = /"[^"\n]*"|\b(?:import|from|const|export|async|await|return|function|new|default|if|throw|typeof)\b|\b(?:\d+|null|undefined)\b/g;
+  const tokens =
+    /"[^"\n]*"|\b[a-zA-Z_$][\w$]*(?=\()|\b(?:import|from|const|export|async|await|return|function|new|default|if|throw|typeof)\b|\b(?:\d+|null|undefined)\b/g;
   let start = 0;
   listing.replaceChildren();
   for (const match of source.matchAll(tokens)) {
     const token = document.createElement("span");
-    token.className = match[0][0] === '"' ? "string" :
-      /^(\d|null|undefined)/.test(match[0]) ? "literal" : "keyword";
+    token.className =
+      match[0][0] === '"'
+        ? "string"
+        : /^(\d|null|undefined)/.test(match[0])
+          ? "literal"
+          : source[match.index + match[0].length] === "("
+            ? "call"
+            : "keyword";
     token.textContent = match[0];
     listing.append(source.slice(start, match.index), token);
     start = match.index + match[0].length;
@@ -47,10 +63,17 @@ function highlight(listing, source) {
 }
 
 const controls = document.querySelectorAll("[data-example]");
-const listings = Array.from(controls, button => {
+const listings = Array.from(controls, (button) => {
   const pre = document.createElement("pre");
   const code = document.createElement("code");
-  highlight(code, examples[button.dataset.example]);
+  const source = examples[button.dataset.example];
+  for (const line of source.match(/[^\n]*\n|[^\n]+$/g) ?? []) {
+    const row = document.createElement("span");
+    row.className = "line";
+    highlight(row, line.replace(/\n$/, ""));
+    code.append(row);
+    if (line.endsWith("\n")) code.append("\n");
+  }
   pre.append(code);
   sample.querySelector(".listings").append(pre);
   return pre;
@@ -63,13 +86,23 @@ function showExample(index) {
     listings[i].setAttribute("aria-hidden", String(i !== index));
   });
   sample.querySelector("#file").textContent = name + ".mjs";
-  sample.querySelector(".setup code").textContent = "npm install tsscmp-js" + packages[name];
+  sample.querySelector(".setup code").textContent =
+    "npm install tsscmp-js" + packages[name];
   sample.querySelector(".setup button").textContent = "Copy command";
   sample.querySelector("a").href =
-    "https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/" + name + ".mjs";
+    "https://github.com/tonysantana1492/tsscmp-js/blob/main/examples/" +
+    name +
+    ".mjs";
   copyCode.textContent = "Copy code";
 }
-controls.forEach((button, index) => button.addEventListener("click", () => showExample(index)));
+controls.forEach((button, index) =>
+  button.addEventListener("click", () => showExample(index)),
+);
 showExample(0);
 copyCode.addEventListener("click", () =>
-  copyText(copyCode, sample.querySelector('pre[aria-hidden="false"] code'), "Copy code"));
+  copyText(
+    copyCode,
+    sample.querySelector('pre[aria-hidden="false"] code'),
+    "Copy code",
+  ),
+);

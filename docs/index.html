@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tsscmp-js · Compare secrets across JavaScript runtimes</title>
 <meta name="description" content="Compare tsscmp-js with tsscmp, Node crypto and @se-oss. Explore key rotation, runtime support, performance and integration examples.">
-<link rel="stylesheet" href="./style.css?v=inline3">
-<script src="./examples.js?v=inline3" defer></script>
-<script src="./app.js?v=inline3" defer></script>
+<link rel="stylesheet" href="./style.css?v=compare4">
+<script src="./examples.js?v=compare4" defer></script>
+<script src="./app.js?v=compare4" defer></script>
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="./"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#523ee8"/><path d="M13 10L6 20l7 10M27 10l7 10-7 10M16 17h8m-8 6h8" stroke="white" stroke-width="3" fill="none"/></svg>tsscmp-js</a>
@@ -23,29 +23,34 @@
 <b>const</b> compare = require(<i>"tsscmp"</i>);
 
 <s>// Check both credentials first</s>
-<b>const</b> valid = Boolean(token &amp;&amp; key)
-  &amp;&amp; compare(token, key);
+<b>const</b> valid =
+  Boolean(token &amp;&amp; key) &amp;&amp;
+  compare(token, key);
+
 <s>// Synchronous boolean</s></code></pre>
 <pre hidden><code><b>import</b> { timingSafeCompareAny }
   <b>from</b> <i>"tsscmp-js"</i>;
 
 <s>// Keep both keys during migration</s>
 <b>const</b> valid = <b>await</b> timingSafeCompareAny(
-  token, [currentKey, previousKey]
+  token,
+  [currentKey, previousKey],
 );</code></pre>
 <pre hidden><code><b>import</b> { timingSafeCompare }
   <b>from</b> <i>"tsscmp-js"</i>;
 
 <s>// Always await the portable API</s>
 <b>const</b> valid = <b>await</b> timingSafeCompare(
-  token, expectedKey
+  token,
+  expectedKey,
 );</code></pre>
 <pre hidden><code><b>import</b> { timingSafeCompareSync }
   <b>from</b> <i>"tsscmp-js/node"</i>;
 
 <s>// Synchronous on Node.js 22+</s>
 <b>const</b> valid = timingSafeCompareSync(
-  token, expectedKey
+  token,
+  expectedKey,
 );</code></pre>
 <div class="foot"><span>TypeScript</span><button id="copy" aria-live="polite">Copy snippet</button></div></div>
 </section>
@@ -60,23 +65,24 @@
 <a href="https://www.npmjs.com/package/tsscmp-js">View on npm ↗</a> &nbsp; · &nbsp; <a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Release notes ↗</a></section>
 <section id="compare"><div class="eyebrow">02 / Feature comparison</div>
 <h2>Which library fits your app?</h2>
-<p>All four options support synchronous calls in Node. The differences show up when you move across runtimes, handle variable lengths or rotate keys.</p>
+<p>Of these four libraries and APIs, only tsscmp-js lets you check up to 16 keys in one call. It covers all 11 features below.</p>
+<div class="legend"><span><img src="./icons/yes.svg" alt="Supported" width="24" height="24"> Supported</span><span><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"> Unavailable</span><span>— Unverified or not applicable</span></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Feature comparison, scroll horizontally for alternatives">
-<table><thead><tr><th>Capability</th><th><a href="https://github.com/suryagh/tsscmp">tsscmp ↗</a><small>1.0.6</small></th><th><a href="https://github.com/shahradelahi/timing-safe-compare">@se-oss ↗</a><small>1.0.0</small></th><th><a href="https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b">Node crypto ↗</a><small>24.22.1</small></th><th>tsscmp-js<small>2.0.0</small></th></tr></thead>
+<table><thead><tr><th>Capability</th><th>tsscmp-js<small>2.0.0</small></th><th><a href="https://github.com/suryagh/tsscmp">tsscmp ↗</a><small>1.0.6</small></th><th><a href="https://github.com/shahradelahi/timing-safe-compare">@se-oss ↗</a><small>1.0.0</small></th><th><a href="https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b">Node crypto ↗</a><small>24.22.1</small></th></tr></thead>
 <tbody>
-<tr><th scope="row">String comparison</th><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Uint8Array comparison</th><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">TypeScript support¹</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Synchronous API</th><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Asynchronous API</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Portable Web Crypto implementation</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Browser support</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Multiple secrets per call</th><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Unequal byte lengths without throwing</th><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Unavailable">❌</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Reproducible project benchmarks</th><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
-<tr><th scope="row">Locally verified Edge compatibility</th><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Supported">✅</span></td></tr>
+<tr><th scope="row">String comparison</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td></tr>
+<tr><th scope="row">Uint8Array comparison</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td></tr>
+<tr><th scope="row">TypeScript support¹</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td></tr>
+<tr><th scope="row">Synchronous API</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td></tr>
+<tr><th scope="row">Asynchronous API</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td></tr>
+<tr><th scope="row">Portable Web Crypto implementation</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td></tr>
+<tr><th scope="row">Browser support</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td></tr>
+<tr><th scope="row">Multiple secrets per call</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td></tr>
+<tr><th scope="row">Unequal byte lengths without throwing</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td></tr>
+<tr><th scope="row">Reproducible project benchmarks</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td></tr>
+<tr><th scope="row">Locally verified Edge compatibility</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td></tr>
 </tbody></table></div>
-<p class="note">✅ Supported · ❌ Unavailable in the compared API · — Not verified or not applicable.<br>¹ Node types come from @types/node. Node Crypto refers to crypto.timingSafeEqual.
+<p class="note">¹ Node types come from @types/node. Node Crypto refers to crypto.timingSafeEqual.
 Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and Vercel Edge VM. @se-oss refers to @se-oss/timing-safe-compare.</p>
 </section>
 <section id="bench"><div class="eyebrow">03 / Performance</div><h2>How does it compare with tsscmp?</h2>

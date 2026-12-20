@@ -38,8 +38,16 @@ th{text-align:left;font-weight:550}
 thead th{font-weight:700;background:#f6f6fa}
 thead th:not(:first-child){text-align:center}
 tbody tr:last-child>*{border:0}
-table:not(.perf) tr>:last-child{background:#efedff;color:#402bc9;font-weight:700}
-table:not(.perf) thead th:last-child{background:var(--blue);color:white}
+#compare tr>:nth-child(2){background:#f1efff;box-shadow:inset 1px 0 #d9d4ff,inset -1px 0 #d9d4ff}
+#compare tbody tr:last-child td:nth-child(2){border-bottom:3px solid var(--blue)}
+#compare td{padding-block:11px}
+#compare img{display:inline-block;vertical-align:middle}
+#compare tbody tr:hover{background:#f8f8fc}
+#compare tbody tr:hover td:nth-child(2){background:#e6e2ff}
+.legend,.legend span{display:flex;align-items:center;gap:7px}
+.legend{flex-wrap:wrap;gap:10px 20px;font-size:13px;color:#55566b;margin-bottom:14px}
+.legend img{width:18px;height:18px}
+body #compare thead th:nth-child(2){background:var(--blue);color:white}
 small{display:block;font-weight:450;opacity:.88}
 .note,footer{font-size:14px;color:#606176;max-width:850px;margin:20px 0}
 .links{margin:30px 0;gap:14px}
@@ -76,7 +84,7 @@ nav a.repo{display:none}
 .commands h3{font-size:16px;margin:0 0 10px}
 .install{justify-content:space-between}
 #compare th:first-child{white-space:normal}
-#compare td span{font-size:15px}
+#compare td span{font-size:18px;color:#85879f}
 #examples{max-width:960px;margin:auto}
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 14px}
 .links button{font:650 17px system-ui,sans-serif;text-align:left;color:var(--ink);background:white;min-width:0;padding:15px 18px;border:1px solid var(--line);border-radius:12px}
@@ -112,4 +120,15 @@ nav a.repo{display:none}
 .setup button,.setup code,.console .foot{font-size:12px}
 .setup button{padding:6px 0}
 #compare th:first-child{max-width:130px}
+}
+.editor pre,.console pre{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace;line-height:1.8}
+.editor code,.console code{font-family:inherit}
+.console pre{font-size:15px;padding:26px 32px 26px 70px;counter-reset:line}
+.console .line{position:relative;counter-increment:line}
+.console .line::before{content:counter(line);white-space:nowrap;overflow-wrap:normal;width:3ch;text-align:right;position:absolute;right:calc(100% + 22px);top:0;color:#8a89a6;font-size:12px;line-height:1.6;user-select:none}
+.console .call{color:#8fceff}
+@media(max-width:700px){
+  .console pre{padding:18px 14px;font-size:13px;line-height:1.8}
+  .console .line{display:inline-block;vertical-align:top;width:100%;padding-left:3ch;text-indent:-3ch}
+  .console .line::before{display:none}
 }
