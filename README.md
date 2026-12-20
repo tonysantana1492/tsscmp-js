@@ -36,8 +36,12 @@ const valid = compare("expected", "received"); // false, never a Promise
 
 Node ESM callers can keep `import compare from "tsscmp"`. The alias only
 changes the direct dependency. It does not replace nested copies or support
-private imports such as `tsscmp/lib/index`. Use NodeNext resolution for
-TypeScript consumers of the callable entry.
+private imports such as `tsscmp/lib/index`. For TypeScript, the callable Node entry supports
+NodeNext and, starting in 2.0.1, CommonJS with legacy Node resolution
+and esModuleInterop. Browser bundles should use the named APIs.
+
+Node 20 reached [end of life](https://nodejs.org/en/about/eol) in 2026.
+Use an actively maintained Node release satisfying the Node 22 minimum.
 
 **Check for missing credentials first.** As in tsscmp 1.0.6, two undefined
 values compare equal. Separate buffers compare unequal even with identical

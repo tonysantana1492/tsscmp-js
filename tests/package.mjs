@@ -73,6 +73,19 @@ try {
   `);
   await node([require.resolve("typescript/bin/tsc"), "--strict", "--noEmit", "--module", "NodeNext",
     "--target", "ES2022", "consumer.cts", "consumer.mts"]);
+  // Bolt 5.2.1 uses CommonJS with legacy Node resolution, which ignores exports.
+  writeFileSync(join(cwd, "bolt.ts"), `
+    import tsscmp, { timingSafeCompare, timingSafeCompareAny } from "tsscmp";
+    const valid: boolean = tsscmp("expected", "received");
+    const single: Promise<boolean> = timingSafeCompare("a", "b");
+    const many: Promise<boolean> = timingSafeCompareAny("a", ["a", "b"]);
+    // @ts-expect-error named APIs must keep rejecting mixed input types
+    timingSafeCompare("a", new Uint8Array());
+    // @ts-expect-error the legacy comparator must stay synchronous
+    const invalid: Promise<boolean> = tsscmp("a", "b");
+  `);
+  await node([require.resolve("typescript/bin/tsc"), "--strict", "--noEmit", "--module", "commonjs",
+    "--moduleResolution", "node", "--esModuleInterop", "--target", "ES2022", "bolt.ts"]);
   console.log("Verified npm alias, upstream tests, ESM, CommonJS and TypeScript", integrity);
 } finally {
   registry.close();

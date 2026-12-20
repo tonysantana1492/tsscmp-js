@@ -65,3 +65,11 @@ then add the pinned revision to projects.json. Include all required test tools
 in the fixture and update its lockfile. Adapt the runner for other test layouts.
 Never feed discovery results straight into the runner. Test your own supported
 Node versions and installation path before proposing an upstream change.
+
+## Test an unpublished archive
+
+From the repository root, run `npm pack --pack-destination release` and
+`node migration/run.mjs --candidate`. This tests the local archive against
+the same baseline and writes a separate versioned report under release/.
+The public matrix stays pinned to the published fixture. See the
+[2.0.1 candidate checks](../release/2.0.1.md) for the Bolt fix.

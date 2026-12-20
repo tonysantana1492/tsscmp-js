@@ -17,7 +17,15 @@ process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const root = mkdtempSync(join(tmpdir(), "migration-"));
 const versions = ["22.24.0", "24.22.1"];
 const results = [];
+const local = process.argv.includes("--candidate");
+const { version } = JSON.parse(
+  readFileSync("../package.json", "utf8"),
+);
+const release = `../release/tsscmp-js-${version}`;
 const modules = join(process.cwd(), "fixture/node_modules");
+const candidateDir = local
+  ? join(root, "package")
+  : join(modules, "candidate");
 const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const exec = (cmd, args) =>
   execFileSync(cmd, args, { timeout: 120000, encoding: "utf8" });
@@ -66,7 +74,14 @@ function suite(
   variant,
   { runner = "mocha", file = "test" },
 ) {
-  const pkg = read(`${modules}/${variant}/package.json`);
+  const pkg = read(
+    join(
+      variant === "candidate"
+        ? candidateDir
+        : join(modules, variant),
+      "package.json",
+    ),
+  );
   const args = [
     "run",
     "--rm",
@@ -87,10 +102,7 @@ function suite(
     "/app",
   ];
   if (variant === "candidate")
-    args.push(
-      "-v",
-      `${modules}/candidate:/app/node_modules/tsscmp:ro`,
-    );
+    args.push("-v", `${candidateDir}:/app/node_modules/tsscmp:ro`);
 
   args.push(
     "-v",
@@ -133,6 +145,12 @@ function suite(
 }
 
 try {
+  if (local) {
+    exec("tar", ["-xzf", `${release}.tgz`, "-C", root]);
+    const candidate = read(join(candidateDir, "package.json"));
+    assert.equal(candidate.name, "tsscmp-js");
+    assert.equal(candidate.version, version);
+  }
   exec("npm", [
     "ci",
     "--prefix",
@@ -182,7 +200,7 @@ try {
     }
   }
   writeFileSync(
-    "../docs/migration.json",
+    local ? `${release}-migration.json` : "../docs/migration.json",
     `${JSON.stringify(
       { date: new Date().toISOString().slice(0, 10), results },
       null,
