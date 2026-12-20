@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tsscmp-js · Compare secrets across JavaScript runtimes</title>
 <meta name="description" content="Compare tsscmp-js with tsscmp, Node crypto and @se-oss. Explore key rotation, runtime support, performance and integration examples.">
-<link rel="stylesheet" href="./style.css?v=migration1">
+<link rel="stylesheet" href="./style.css?v=migration2">
 <script src="./examples.js?v=rotation1" defer></script>
 <script src="./app.js?v=rotation1" defer></script>
 <script type="module" src="./rotation.js"></script>
@@ -137,23 +137,35 @@ Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and
 <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/benchmarks">See latency, concurrency and methodology ↗</a></details></section>
 <section id="compatibility">
 <div class="eyebrow">05 / Migration tests</div>
-<h2>Do existing tests still pass?</h2>
-<p>We ran each project’s own tests twice on each Node.js version. We kept the source and test tools fixed and changed only the package loaded by <code>require("tsscmp")</code>.</p>
+<h2>Do existing runtime tests still pass?</h2>
+<p>We ran the linked tests on Node.js 22 and 24 with each comparator. Every run must call <code>tsscmp</code> at least once. Select a package to inspect the exact tests.</p>
 <!-- migration:start -->
-<p class="note">Tested 2026-12-20 (UTC) · Passed / total · Node.js on Alpine Linux</p>
+<p class="note">10 packages · 9 repositories · Tested 2026-12-20 (UTC) · Passed / total · Node.js on Alpine Linux</p>
 <div class="scroll" role="region" aria-label="Migration results" tabindex="0">
-<table><thead><tr><th>Project</th><th>Node.js</th><th>tsscmp 1.0.6</th><th>tsscmp-js 2.0.0</th></tr></thead>
-<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/crypto-utils/keygrip/tree/8c1174d6aab9e2284a5305ab4b7a417984e65dda">keygrip ↗</a><br><small>v1.1.0</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td></tr>
+<table><thead><tr><th>Package and test scope</th><th>Node.js</th><th>tsscmp 1.0.6</th><th>tsscmp-js 2.0.0</th></tr></thead>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/crypto-utils/keygrip/tree/8c1174d6aab9e2284a5305ab4b7a417984e65dda/test">keygrip ↗</a><br><small>v1.1.0 · Test directory</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td></tr>
 <tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/expressjs/basic-auth-connect/tree/45decb39d56845cc1f122065f4496168c6173339">basic-auth-connect ↗</a><br><small>v1.1.0</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td></tr>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/expressjs/basic-auth-connect/blob/45decb39d56845cc1f122065f4496168c6173339/test.js">basic-auth-connect ↗</a><br><small>v1.1.0 · test.js</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td></tr>
 <tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/koajs/basic-auth/tree/453d2d51bc2a5904746f572f00c4eb0c918bb8b9">koa-basic-auth ↗</a><br><small>v4.0.0</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td></tr>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/koajs/basic-auth/tree/453d2d51bc2a5904746f572f00c4eb0c918bb8b9/test">koa-basic-auth ↗</a><br><small>v4.0.0 · Test directory</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td></tr>
 <tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 5/5</td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/pillarjs/csrf/tree/775fb78ebc9ab5fda902c8cc27f8d16eb7066e8f">csrf ↗</a><br><small>v3.1.0</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td></tr>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/pillarjs/csrf/tree/775fb78ebc9ab5fda902c8cc27f8d16eb7066e8f/test">csrf ↗</a><br><small>v3.1.0 · Test directory</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td></tr>
 <tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 24/24</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/krakenjs/lusca/tree/741de51c4c61c73a97950e41a282a15e12ebb5a8/test">lusca ↗</a><br><small>v1.7.0 · Test directory</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 75/75</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 75/75</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 75/75</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 75/75</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/birdofpreyru/csurf/blob/e1841fd9165eef2d5f9b35a43cc9715210927ea4/__test__/test.ts">@dr.pogodin/csurf ↗</a><br><small>v1.16.9 · Historical · middleware</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 25/25</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 25/25</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 25/25</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 25/25</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/slackapi/node-slack-sdk/blob/c0b65b97a7d4adf37d7946d8d8383165a450a132/packages/events-api/src/http-handler.spec.js">@slack/events-api ↗</a><br><small>v3.0.1 · HTTP handler</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 12/12</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 12/12</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 12/12</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 12/12</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/slackapi/node-slack-sdk/blob/c0b65b97a7d4adf37d7946d8d8383165a450a132/packages/interactive-messages/src/http-handler.spec.js">@slack/interactive-messages ↗</a><br><small>v2.0.2 · HTTP handler</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 13/13</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 13/13</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 13/13</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 13/13</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/claudiajs/claudia-bot-builder/blob/cfef917b4127de8292f2ddab6ad0029c25fe733b/spec/facebook/facebook-setup-spec.js">claudia-bot-builder ↗</a><br><small>v4.5.0 · Facebook setup</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 20/20</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 20/20</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 20/20</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 20/20</td></tr></tbody>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/test/unit/receivers/verify-request.spec.ts">@slack/bolt ↗</a><br><small>v5.2.1 · Request verification · type check failed</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td></tr>
+<tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td></tr></tbody>
 </table></div>
 <!-- migration:end -->
-<p class="note">These independent runs use a shared Mocha setup. They cover the linked revisions only. Projects supporting Node.js below 22 would need to keep a compatible alternative. Results do not imply adoption or endorsement.</p>
+<p class="note"><strong>Migration limits</strong> · The alias requires Node.js 22+. <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/migration#bolt-type-check">Bolt’s separate TypeScript check failed</a> with its current module resolution. The latest @dr.pogodin/csurf release has removed tsscmp. These independent tests use shared tooling and imply no endorsement.</p>
 <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/migration">Reproduce the tests ↗</a> &nbsp; · &nbsp; <a href="./migration.json">View JSON ↗</a>
 </section>
 <section id="integrations"><div class="eyebrow">06 / Implementation notes</div>

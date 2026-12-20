@@ -1,0 +1,32 @@
+{
+  "keygrip": { "label": "Test directory" },
+  "basic-auth-connect": { "label": "test.js", "file": "test.js" },
+  "koa-basic-auth": { "label": "Test directory" },
+  "csrf": { "label": "Test directory" },
+  "lusca": { "label": "Test directory" },
+  "@dr.pogodin/csurf": {
+    "label": "Historical · middleware",
+    "file": "__test__/test.ts",
+    "runner": "jasmine"
+  },
+  "@slack/events-api": {
+    "label": "HTTP handler",
+    "file": "src/http-handler.spec.js",
+    "folder": "packages/events-api"
+  },
+  "@slack/interactive-messages": {
+    "label": "HTTP handler",
+    "file": "src/http-handler.spec.js",
+    "folder": "packages/interactive-messages"
+  },
+  "claudia-bot-builder": {
+    "label": "Facebook setup",
+    "file": "spec/facebook/facebook-setup-spec.js",
+    "runner": "jasmine"
+  },
+  "@slack/bolt": {
+    "label": "Request verification · type check failed",
+    "file": "test/unit/receivers/verify-request.spec.ts",
+    "runner": "node"
+  }
+}

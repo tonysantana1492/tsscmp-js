@@ -50,8 +50,8 @@ portable code. When installing under the alias, import those APIs from
 ### Migration tests
 
 [View the compatibility matrix](https://tonysantana1492.github.io/tsscmp-js/#compatibility)
-for Keygrip, basic-auth-connect, koa-basic-auth and csrf. We ran the
-upstream tests on Node 22 and 24 with each comparator using the same
+for ten npm packages across nine repositories. We ran the linked
+upstream test files or directories on Node 22 and 24 with each comparator using the same
 [locked test environment](migration/). Check your own supported Node
 versions and run your suite before adopting the alias.
 

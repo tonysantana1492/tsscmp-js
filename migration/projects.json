@@ -22,5 +22,41 @@
     "version": "3.1.0",
     "repo": "pillarjs/csrf",
     "commit": "775fb78ebc9ab5fda902c8cc27f8d16eb7066e8f"
+  },
+  {
+    "name": "lusca",
+    "version": "1.7.0",
+    "repo": "krakenjs/lusca",
+    "commit": "741de51c4c61c73a97950e41a282a15e12ebb5a8"
+  },
+  {
+    "name": "@dr.pogodin/csurf",
+    "version": "1.16.9",
+    "repo": "birdofpreyru/csurf",
+    "commit": "e1841fd9165eef2d5f9b35a43cc9715210927ea4"
+  },
+  {
+    "name": "@slack/events-api",
+    "version": "3.0.1",
+    "repo": "slackapi/node-slack-sdk",
+    "commit": "c0b65b97a7d4adf37d7946d8d8383165a450a132"
+  },
+  {
+    "name": "@slack/interactive-messages",
+    "version": "2.0.2",
+    "repo": "slackapi/node-slack-sdk",
+    "commit": "c0b65b97a7d4adf37d7946d8d8383165a450a132"
+  },
+  {
+    "name": "claudia-bot-builder",
+    "version": "4.5.0",
+    "repo": "claudiajs/claudia-bot-builder",
+    "commit": "cfef917b4127de8292f2ddab6ad0029c25fe733b"
+  },
+  {
+    "name": "@slack/bolt",
+    "version": "5.2.1",
+    "repo": "slackapi/bolt-js",
+    "commit": "177d9df50445ddb731d54eb0b3d75c369fc745d3"
   }
 ]

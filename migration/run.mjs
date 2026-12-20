@@ -11,6 +11,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import projects from "./projects.json" with { type: "json" };
+import suites from "./suites.json" with { type: "json" };
 
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
 const root = mkdtempSync(join(tmpdir(), "migration-"));
@@ -22,12 +23,13 @@ const exec = (cmd, args) =>
   execFileSync(cmd, args, { timeout: 120000, encoding: "utf8" });
 
 function checkout({ name, repo, commit, version }) {
-  assert.match(name, /^[a-z0-9][a-z0-9-]*$/);
+  assert.match(name, /^(?:@[a-z0-9.-]+\/)?[a-z0-9][a-z0-9-]*$/);
   assert.match(repo, /^[\w.-]+\/[\w.-]+$/);
   assert.match(commit, /^[a-f0-9]{40}$/);
-  const dir = join(root, name);
-  mkdirSync(dir);
-  const archive = join(root, `${name}.tgz`);
+  const source = join(root, name.replace("/", "-"));
+  const dir = join(source, suites[name].folder ?? "");
+  mkdirSync(source);
+  const archive = `${source}.tgz`;
   exec("curl", [
     "-fsSL",
     "--retry",
@@ -36,8 +38,21 @@ function checkout({ name, repo, commit, version }) {
     archive,
     `https://codeload.github.com/${repo}/tar.gz/${commit}`,
   ]);
-  exec("tar", ["-xzf", archive, "--strip-components=1", "-C", dir]);
+  exec("tar", [
+    "-xzf",
+    archive,
+    "--strip-components=1",
+    "-C",
+    source,
+  ]);
   mkdirSync(`${dir}/node_modules`);
+  writeFileSync(join(dir, "runner.cjs"), "", { flag: "wx" });
+  if (suites[name].runner === "node")
+    writeFileSync(
+      join(dir, "node-test.cjs"),
+      `require('./${suites[name].file}')`,
+      { flag: "wx" },
+    );
   const pkg = read(`${dir}/package.json`);
   assert.equal(pkg.name, name);
   assert.equal(pkg.version, version);
@@ -45,7 +60,12 @@ function checkout({ name, repo, commit, version }) {
   return dir;
 }
 
-function suite(dir, node, variant) {
+function suite(
+  dir,
+  node,
+  variant,
+  { runner = "mocha", file = "test" },
+) {
   const pkg = read(`${modules}/${variant}/package.json`);
   const args = [
     "run",
@@ -71,7 +91,7 @@ function suite(dir, node, variant) {
       "-v",
       `${modules}/candidate:/app/node_modules/tsscmp:ro`,
     );
-  const connect = dir.endsWith("/basic-auth-connect");
+
   args.push(
     "-v",
     `${join(process.cwd(), "verify.cjs")}:/verify.cjs:ro`,
@@ -79,16 +99,15 @@ function suite(dir, node, variant) {
     `TEST_NODE=${node}`,
     "-e",
     `TEST_PACKAGE=${pkg.name}@${pkg.version}`,
+    "-v",
+    `${join(process.cwd(), "runner.cjs")}:/app/runner.cjs:ro`,
     `node:${node}-alpine`,
     "node",
     "--require",
     "/verify.cjs",
-    "node_modules/mocha/bin/mocha.js",
-    "--reporter",
-    "json",
-    "--exit",
-    "--forbid-only",
-    ...(connect ? ["--require", "should", "test.js"] : ["test"]),
+    "runner.cjs",
+    runner,
+    file,
   );
   const run = spawnSync("docker", args, {
     encoding: "utf8",
@@ -99,7 +118,10 @@ function suite(dir, node, variant) {
   const { stats, tests, failures } = JSON.parse(run.stdout);
   if (run.status !== 0 && !failures.length) throw Error(run.stderr);
   if (failures.length)
-    console.error(failures.map((t) => t.fullTitle));
+    console.error(
+      run.stderr,
+      failures.map((t) => t.fullTitle),
+    );
   assert.ok(tests.length > 0);
   return {
     package: `${pkg.name}@${pkg.version}`,
@@ -122,8 +144,18 @@ try {
   for (const project of projects) {
     const dir = checkout(project);
     for (const node of versions) {
-      const original = suite(dir, node, "tsscmp");
-      const candidate = suite(dir, node, "candidate");
+      const original = suite(
+        dir,
+        node,
+        "tsscmp",
+        suites[project.name],
+      );
+      const candidate = suite(
+        dir,
+        node,
+        "candidate",
+        suites[project.name],
+      );
       assert.deepEqual(original.tests, candidate.tests);
       const { tests, ...baseline } = original;
       const { tests: _, ...alias } = candidate;

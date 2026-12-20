@@ -31,10 +31,30 @@ npm run migration:check
 ```
 
 1. Install the separate [fixture](fixture/package.json) from its lockfile with lifecycle scripts disabled.
-2. Fetch each reviewed [Git commit](projects.json) recorded as the release's npm gitHead. Verify the package name, version and direct tsscmp dependency.
-3. Run each full test directory, or test.js with should for basic-auth-connect, using a shared Mocha 12 runner on Node 22.24.0 and 24.22.1 Alpine. This runs unmodified test files with current locked tools. It does not recreate historical CI, lint or coverage jobs.
-4. Repeat with the published tsscmp-js package mounted read-only at node_modules/tsscmp to simulate a direct alias. Check the resolved name, version, runtime and module load, then compare sorted test titles. Each run uses a fresh non-root container with networking disabled and loopback available for HTTP tests.
-5. Fail if the suite is empty, differs between packages, skips tests or reports failures. Review any failure before refreshing Pages. The check command validates the committed table against the JSON without running external code.
+2. Fetch each [reviewed revision](projects.json) from npm gitHead or a release tag (Slack packages). Verify the name, version and direct dependency.
+3. Run the [listed scopes](suites.json) on Node 22.24.0 and 24.22.1 Alpine. Each run uses a fresh non-root Docker container with external networking disabled. The source and fixture are mounted read-only.
+4. Repeat with the published tsscmp-js package mounted at node_modules/tsscmp to simulate an alias. Resolve the public package entry, verify the runtime and package version, and count calls through a transparent proxy. Each run must invoke the comparator. Individual tests may exercise unrelated behavior.
+5. Compare sorted test titles between packages. Empty suites, skips, differences or failures block a successful refresh. The check command compares the table to the committed JSON offline.
+
+## Coverage
+
+The ten packages come from nine repositories. Two Slack packages share a monorepo. Mocha runs the test directories for keygrip, koa-basic-auth, csrf and lusca, test.js with should for basic-auth-connect, and the HTTP handler specs for the two Slack SDK packages. Jasmine runs Claudia’s Facebook setup spec and the historical @dr.pogodin/csurf middleware file. The latter originally used Jest. Node’s test runner executes the Bolt request verification spec.
+
+We transpile TypeScript to CommonJS in memory without type checking. These results cover the linked runtime tests only. They do not establish install compatibility, build success, historical CI parity or suitability for older Node releases. @dr.pogodin/csurf 1.18.2 no longer uses tsscmp.
+
+### Bolt type check
+
+In a separate check of [verify-request.ts](https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/src/receivers/verify-request.ts), the original dependency passed with [Bolt’s CommonJS and node resolution settings](https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/tsconfig.json). The alias produced TS2349 at line 66. NodeNext resolved the callable declaration for that file. Bolt 5.2.1 also supports Node 20, below the alias minimum. Hold migration pending both issues.
+
+To reproduce in an empty directory, save the linked file as verify-request.ts and run the commands separately. The second compiler invocation is expected to fail with 2.0.0.
+
+```sh
+npm install --ignore-scripts typescript@5.9.3 @slack/logger@5.0.0 @types/node@20.19.0 @types/tsscmp@1.0.2 tsscmp@1.0.6
+npx tsc --strict --module commonjs --moduleResolution node --esModuleInterop --target es2022 --noEmit verify-request.ts
+npm install --ignore-scripts tsscmp@npm:tsscmp-js@2.0.0
+npx tsc --strict --module commonjs --moduleResolution node --esModuleInterop --target es2022 --noEmit verify-request.ts
+npx tsc --strict --module NodeNext --moduleResolution NodeNext --esModuleInterop --target es2022 --noEmit verify-request.ts
+```
 
 The [workflow](../.github/workflows/migration.yml) reruns reviewed suites on changes to this directory on main or by manual dispatch. It compares results with the published snapshot and never commits changes. To publish a refresh, review and commit docs/migration.json and docs/index.html together.
 
