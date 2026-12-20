@@ -9,8 +9,26 @@ one key or accept a small set during rotation. TypeScript declarations, ESM,
 CommonJS and zero runtime dependencies.
 
 ```sh
-npm install tsscmp-js@2
+npm install https://github.com/tonysantana1492/tsscmp-js/releases/download/v2.0.0/tsscmp-js-2.0.0.tgz
 ```
+
+**[Explore the comparison and examples →](https://tonysantana1492.github.io/tsscmp-js/)**
+
+## Compare libraries
+
+| Public API | tsscmp-js 2.0.0 | [tsscmp 1.0.6](https://github.com/suryagh/tsscmp) | [@se-oss 1.0.0](https://github.com/shahradelahi/timing-safe-compare) | [Node 24 crypto](https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b) |
+| --- | --- | --- | --- | --- |
+| Direct string input | **Yes** | Yes | Yes | No |
+| Uint8Array by content | **Yes** | No | Yes | Yes |
+| Unequal byte lengths | **Returns false** | N/A | Throws | Throws |
+| Browser support | **Yes** | No | Yes | No |
+| Synchronous Node API | **Yes** | Yes | Yes | Yes |
+| Async Web Crypto API | **Yes** | No | No | No |
+| Keys per call | **Up to 16** | One | One | One |
+
+The byte rows compare the dedicated byte APIs. Both @se-oss/timing-safe-compare
+and Node expose those as `timingSafeEqual`. For fixed-size Node buffers, the
+native function is fastest in [our benchmarks](#performance).
 
 ## Verify a request
 
