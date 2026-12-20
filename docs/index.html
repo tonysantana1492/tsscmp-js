@@ -15,7 +15,7 @@
 <a class="migration-link" href="#compatibility">Migration</a><a href="#compare">Compare</a><a href="#bench">Benchmarks</a><a class="repo" href="https://github.com/tonysantana1492/tsscmp-js">GitHub ↗</a></nav></header>
 <main class="wrap">
 <section class="hero">
-<div><div class="eyebrow">v2.0.0 &nbsp; / &nbsp; TypeScript &nbsp; · &nbsp; Zero runtime dependencies</div>
+<div><div class="eyebrow">v2.0.1 &nbsp; / &nbsp; TypeScript &nbsp; · &nbsp; Zero runtime dependencies</div>
 <h1>Compare secrets.<br><em>Rotate keys.</em></h1>
 <p>Accept old and new keys while clients migrate. Compare strings or bytes of different lengths with the same API across JavaScript runtimes.</p>
 <div class="actions"><a class="primary" href="#migrate">Install from npm ↓</a><a href="#examples">Try key rotation ↓</a></div></div>
@@ -63,7 +63,7 @@
 <div><h3>Migrate from tsscmp</h3><div class="install"><code>npm install tsscmp@npm:tsscmp-js@2</code><button aria-live="polite">Copy command</button></div></div>
 </div>
 <p class="note">The alias preserves <code>require("tsscmp")</code> and the Node ESM default import for direct dependencies. It leaves nested dependencies unchanged. Reject missing credentials first. Two undefined values match in legacy mode. Use the named functions for byte content.</p>
-<a href="https://www.npmjs.com/package/tsscmp-js">View on npm ↗</a> &nbsp; · &nbsp; <a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.0">Release notes ↗</a> &nbsp; · &nbsp; <a href="#compatibility">See migration tests ↓</a></section>
+<a href="https://www.npmjs.com/package/tsscmp-js">View on npm ↗</a> &nbsp; · &nbsp; <a href="https://github.com/tonysantana1492/tsscmp-js/releases/tag/v2.0.1">Release notes ↗</a> &nbsp; · &nbsp; <a href="#compatibility">See migration tests ↓</a></section>
 <section id="examples">
 <div class="eyebrow">02 / Live example · Synthetic keys</div>
 <h2>Rotate a key without cutting off clients</h2>
@@ -94,7 +94,7 @@
 <p>Of these four libraries and APIs, only tsscmp-js lets you check up to 16 keys in one call. It covers all 11 features below.</p>
 <div class="legend"><span><img src="./icons/yes.svg" alt="Supported" width="24" height="24"> Supported</span><span><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"> Unavailable</span><span>— Unverified or not applicable</span></div>
 <div class="scroll" tabindex="0" role="region" aria-label="Feature comparison, scroll horizontally for alternatives">
-<table><thead><tr><th>Capability</th><th>tsscmp-js<small>2.0.0</small></th><th><a href="https://github.com/suryagh/tsscmp">tsscmp ↗</a><small>1.0.6</small></th><th><a href="https://github.com/shahradelahi/timing-safe-compare">@se-oss ↗</a><small>1.0.0</small></th><th><a href="https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b">Node crypto ↗</a><small>24.22.1</small></th></tr></thead>
+<table><thead><tr><th>Capability</th><th>tsscmp-js<small>2.0.1</small></th><th><a href="https://github.com/suryagh/tsscmp">tsscmp ↗</a><small>1.0.6</small></th><th><a href="https://github.com/shahradelahi/timing-safe-compare">@se-oss ↗</a><small>1.0.0</small></th><th><a href="https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b">Node crypto ↗</a><small>24.22.1</small></th></tr></thead>
 <tbody>
 <tr><th scope="row">String comparison</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/no.svg" alt="Unavailable" width="24" height="24"></td></tr>
 <tr><th scope="row">Uint8Array comparison</th><td><img src="./icons/included.svg" alt="Supported" width="24" height="24"></td><td><span role="img" aria-label="Not verified or not applicable">—</span></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td><td><img src="./icons/yes.svg" alt="Supported" width="24" height="24"></td></tr>
@@ -142,7 +142,7 @@ Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and
 <!-- migration:start -->
 <p class="note">10 packages · 9 repositories · Tested 2026-12-20 (UTC) · Passed / total · Node.js on Alpine Linux</p>
 <div class="scroll" role="region" aria-label="Migration results" tabindex="0">
-<table><thead><tr><th>Package and test scope</th><th>Node.js</th><th>tsscmp 1.0.6</th><th>tsscmp-js 2.0.0</th></tr></thead>
+<table><thead><tr><th>Package and test scope</th><th>Node.js</th><th>tsscmp 1.0.6</th><th>tsscmp-js 2.0.1</th></tr></thead>
 <tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/crypto-utils/keygrip/tree/8c1174d6aab9e2284a5305ab4b7a417984e65dda/test">keygrip ↗</a><br><small>v1.1.0 · Test directory</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td></tr>
 <tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 18/18</td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/expressjs/basic-auth-connect/blob/45decb39d56845cc1f122065f4496168c6173339/test.js">basic-auth-connect ↗</a><br><small>v1.1.0 · test.js</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 15/15</td></tr>
@@ -161,11 +161,11 @@ Byte rows use the named byte APIs. Local Edge checks used Cloudflare workerd and
 <tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 13/13</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 13/13</td></tr></tbody>
 <tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/claudiajs/claudia-bot-builder/blob/cfef917b4127de8292f2ddab6ad0029c25fe733b/spec/facebook/facebook-setup-spec.js">claudia-bot-builder ↗</a><br><small>v4.5.0 · Facebook setup</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 20/20</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 20/20</td></tr>
 <tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 20/20</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 20/20</td></tr></tbody>
-<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/test/unit/receivers/verify-request.spec.ts">@slack/bolt ↗</a><br><small>v5.2.1 · Request verification · type check failed</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td></tr>
+<tbody><tr><th scope="rowgroup" rowspan="2"><a href="https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/test/unit/receivers/verify-request.spec.ts">@slack/bolt ↗</a><br><small>v5.2.1 · Request verification</small></th><th scope="row">22.24.0</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td></tr>
 <tr><th scope="row">24.22.1</th><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td><td><img src="./icons/yes.svg" width="20" height="20" alt="All passed"> 7/7</td></tr></tbody>
 </table></div>
 <!-- migration:end -->
-<p class="note"><strong>Migration limits</strong> · The alias requires Node.js 22+. <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/migration#bolt-type-check">Bolt’s separate TypeScript check failed</a> with its current module resolution. The latest @dr.pogodin/csurf release has removed tsscmp. These independent tests use shared tooling and imply no endorsement.</p>
+<p class="note"><strong>Migration limits</strong> · The alias requires Node.js 22+. <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/migration#bolt-type-check">Bolt 5.2.1 builds with 2.0.1</a> using its existing TypeScript settings. Bolt still supports Node.js 20. The latest @dr.pogodin/csurf release has removed tsscmp. These independent tests use shared tooling and imply no endorsement.</p>
 <a href="https://github.com/tonysantana1492/tsscmp-js/tree/main/migration">Reproduce the tests ↗</a> &nbsp; · &nbsp; <a href="./migration.json">View JSON ↗</a>
 </section>
 <section id="integrations"><div class="eyebrow">06 / Implementation notes</div>

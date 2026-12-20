@@ -48,14 +48,14 @@ const rows = projects.flatMap((project) => {
       const { total, baseline, alias } = row;
       assert.ok(total > 0);
       const link = `<th scope="rowgroup" rowspan="2"><a href="${url}/${path}">${name} ↗</a><br><small>v${version} · ${label}</small></th>`;
-      return `<tr>${i === 0 ? link : ""}<th scope="row">${node}</th>${score(baseline, total, "tsscmp@1.0.6")}${score(alias, total, "tsscmp-js@2.0.0")}</tr>`;
+      return `<tr>${i === 0 ? link : ""}<th scope="row">${node}</th>${score(baseline, total, "tsscmp@1.0.6")}${score(alias, total, "tsscmp-js@2.0.1")}</tr>`;
     })
     .join("\n");
 });
 const block = `<!-- migration:start -->
 <p class="note">${projects.length} packages · ${new Set(projects.map((p) => p.repo)).size} repositories · Tested ${date} (UTC) · Passed / total · Node.js on Alpine Linux</p>
 <div class="scroll" role="region" aria-label="Migration results" tabindex="0">
-<table><thead><tr><th>Package and test scope</th><th>Node.js</th><th>tsscmp 1.0.6</th><th>tsscmp-js 2.0.0</th></tr></thead>
+<table><thead><tr><th>Package and test scope</th><th>Node.js</th><th>tsscmp 1.0.6</th><th>tsscmp-js 2.0.1</th></tr></thead>
 ${rows.map((pair) => `<tbody>${pair}</tbody>`).join("\n")}
 </table></div>
 <!-- migration:end -->`;

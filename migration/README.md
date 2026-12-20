@@ -44,16 +44,17 @@ We transpile TypeScript to CommonJS in memory without type checking. These resul
 
 ### Bolt type check
 
-In a separate check of [verify-request.ts](https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/src/receivers/verify-request.ts), the original dependency passed with [Bolt’s CommonJS and node resolution settings](https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/tsconfig.json). The alias produced TS2349 at line 66. NodeNext resolved the callable declaration for that file. Bolt 5.2.1 also supports Node 20, below the alias minimum. Hold migration pending both issues.
+In a separate check of [verify-request.ts](https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/src/receivers/verify-request.ts), the original dependency passed with [Bolt’s CommonJS and node resolution settings](https://github.com/slackapi/bolt-js/blob/177d9df50445ddb731d54eb0b3d75c369fc745d3/tsconfig.json). The alias produced TS2349 at line 66. NodeNext resolved the callable declaration for that file. Bolt 5.2.1 also supports Node 20, below the alias minimum. Version 2.0.1 passes the complete Bolt build with its original TypeScript settings. The Node.js minimum still matters for upstream adoption.
 
-To reproduce in an empty directory, save the linked file as verify-request.ts and run the commands separately. The second compiler invocation is expected to fail with 2.0.0.
+To reproduce in an empty directory, save the linked file as verify-request.ts and run the commands separately. The second compiler invocation reproduces the 2.0.0 failure. The last invocation verifies the 2.0.1 fix.
 
 ```sh
 npm install --ignore-scripts typescript@5.9.3 @slack/logger@5.0.0 @types/node@20.19.0 @types/tsscmp@1.0.2 tsscmp@1.0.6
 npx tsc --strict --module commonjs --moduleResolution node --esModuleInterop --target es2022 --noEmit verify-request.ts
 npm install --ignore-scripts tsscmp@npm:tsscmp-js@2.0.0
 npx tsc --strict --module commonjs --moduleResolution node --esModuleInterop --target es2022 --noEmit verify-request.ts
-npx tsc --strict --module NodeNext --moduleResolution NodeNext --esModuleInterop --target es2022 --noEmit verify-request.ts
+npm install --ignore-scripts tsscmp@npm:tsscmp-js@2.0.1
+npx tsc --strict --module commonjs --moduleResolution node --esModuleInterop --target es2022 --noEmit verify-request.ts
 ```
 
 The [workflow](../.github/workflows/migration.yml) reruns reviewed suites on changes to this directory on main or by manual dispatch. It compares results with the published snapshot and never commits changes. To publish a refresh, review and commit docs/migration.json and docs/index.html together.
