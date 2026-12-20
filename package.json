@@ -1,25 +1,28 @@
 {
   "name": "tsscmp-js",
-  "version": "1.0.2",
-  "description": "Timing safe string compare using double HMA",
+  "version": "2.0.0",
+  "description": "Compare secrets across JavaScript runtimes with Web Crypto",
   "main": "./dist/index.js",
   "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "files": [
     "dist",
-    "src"
+    "src",
+    "SECURITY.md"
   ],
   "engines": {
-    "node": ">=10"
+    "node": ">=22"
   },
   "scripts": {
     "build": "tsup",
-    "release": "npm run build && npm publish",
-    "lint": "tsc"
+    "lint": "tsc",
+    "test": "npm run lint && npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build",
+    "test:runtimes": "node --test tests/runtimes.mjs"
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/tonysantana1492/tsscmp-js"
+    "url": "git+https://github.com/tonysantana1492/tsscmp-js.git"
   },
   "keywords": [
     "timing safe string compare",
@@ -30,7 +33,22 @@
   "author": "tonysantana1492",
   "license": "MIT",
   "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
+    "@types/node": "^22",
+    "esbuild": "0.27.2",
+    "playwright": "^1.66.1",
     "tsup": "^8.0.2",
-    "typescript": "^5.4.2"
+    "typescript": "^5.9.3",
+    "workerd": "^1.20261217.1"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
+    },
+    "./node": {
+      "import": "./dist/node.mjs",
+      "require": "./dist/node.js"
+    }
   }
 }

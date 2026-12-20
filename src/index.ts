@@ -1,53 +1,43 @@
-const hashAlgorithms = {
-  sha1: "SHA-1",
-  sha256: "SHA-256",
-  sha512: "SHA-512",
-} as const;
+import { snapshot, type Secret } from "./input";
 
-type HashAlgorithms = keyof typeof hashAlgorithms;
+async function compare(input: Secret, candidates: readonly Secret[]): Promise<boolean> {
+  if (!Array.isArray(candidates)) throw new TypeError("Expected an array of secrets");
+  const count = candidates.length;
+  if (count > 16) throw new RangeError("At most 16 secrets are supported");
 
-function bufferEqual(a: Uint8Array, b: Uint8Array): boolean {
-  if (a.length !== b.length) return false;
-
-  for (let i = 0; i < a.length; i++) {
-    if (a[i] !== b[i]) return false;
+  // Capture mutable views before the first await, including Buffer slices.
+  const data = snapshot(input, input);
+  const values: Uint8Array<ArrayBuffer>[] = [];
+  for (let i = 0; i < count; i++) {
+    if (!Object.hasOwn(candidates, i)) throw new TypeError("Missing secret");
+    values.push(snapshot(candidates[i], input));
   }
+  if (!values.length) return false;
 
-  return true;
-}
-
-async function createHmac(algorithm: HashAlgorithms, key: string) {
-  if (!hashAlgorithms[algorithm])
-    throw new Error(`Algoritm ${algorithm} is not supported`);
-
-  const hmacKey = new TextEncoder().encode(key);
-  const cryptoKey = await crypto.subtle.importKey(
-    "raw",
-    hmacKey,
-    { name: "HMAC", hash: { name: hashAlgorithms[algorithm] } },
-    true,
-    ["sign"]
+  const subtle = globalThis.crypto?.subtle;
+  if (!subtle) throw new Error("Web Crypto is required");
+  const key = await subtle.generateKey(
+    { name: "HMAC", hash: "SHA-256", length: 256 },
+    false,
+    ["sign", "verify"]
   );
-
-  return {
-    update: async (data: string) => {
-      const dataBuffer = new TextEncoder().encode(data);
-      const hmac = await crypto.subtle.sign("HMAC", cryptoKey, dataBuffer);
-      return new Uint8Array(hmac);
-    },
-  };
+  const tag = await subtle.sign("HMAC", key, data);
+  const results = await Promise.all(
+    values.map(value => subtle.verify("HMAC", key, tag, value))
+  );
+  return results.reduce((count, match) => count + Number(match), 0) > 0;
 }
 
-export async function timingSafeCompare(
-  a: string,
-  b: string
-): Promise<boolean> {
-  const sa = String(a);
-  const sb = String(b);
-  const key = crypto.randomUUID();
+/** Compare two secrets of the same type. Always await the result. */
+export function timingSafeCompare(a: string, b: string): Promise<boolean>;
+export function timingSafeCompare(a: Uint8Array, b: Uint8Array): Promise<boolean>;
+export function timingSafeCompare(a: Secret, b: Secret): Promise<boolean> {
+  return compare(a, [b]);
+}
 
-  const hmac = await createHmac("sha256", key);
-
-  const [ah, bh] = await Promise.all([hmac.update(sa), hmac.update(sb)]);
-  return bufferEqual(ah, bh) && a === b;
+/** Check all candidates, up to 16, for example during key rotation. */
+export function timingSafeCompareAny(input: string, candidates: readonly string[]): Promise<boolean>;
+export function timingSafeCompareAny(input: Uint8Array, candidates: readonly Uint8Array[]): Promise<boolean>;
+export function timingSafeCompareAny(input: Secret, candidates: readonly Secret[]): Promise<boolean> {
+  return compare(input, candidates);
 }

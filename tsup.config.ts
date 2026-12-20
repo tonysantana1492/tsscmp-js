@@ -1,10 +1,12 @@
-import { defineConfig } from 'tsup';
- 
+import { defineConfig } from "tsup";
+
 export default defineConfig({
-    format: ['cjs', 'esm'],
-    entry: ['./src/index.ts'],
-    dts: true,
-    shims: true,
-    skipNodeModulesBundle: true,
-    clean: true,
+  entry: ["src/index.ts", "src/node.ts"],
+  format: ["cjs", "esm"],
+  platform: "neutral",
+  external: ["node:crypto"],
+  target: "es2022",
+  splitting: false,
+  dts: true,
+  clean: true,
 });
